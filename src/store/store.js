@@ -1,7 +1,7 @@
 import { createUser, loginUser, checkUser } from "../services/auth.js";
 import { checkSubscribe, getAllUsersChats, getCurrentArticle, getTagCatalog, getUserTagSelection, setUserTagSelection, subscribe, unSubscribe } from "../services/user.js";
 import { getAllArticles } from "../services/user.js";
-import { createNewArticle, togglePostReaction } from "../services/user.js";
+import { createNewArticle, deleteArticle, deletePost, togglePostReaction } from "../services/user.js";
 import { getUserById, getUserPosts, getUserFriends, getAllUsers, updateUserNickname, getUserFriendsFull, getUsersFromName, getUserFriendsAmount, createPost, updateImageAvatar, updateImageBanner, updateUserDescription, updateUserPassword, updateUserMbti, updateArticle} from "../services/user.js";
 import { endUserSession, removeImageAvatar, removeImageBanner } from "../services/user.js";
 
@@ -62,6 +62,11 @@ export default class Store {
         } catch (e) {
             console.log(e);
         }
+    }
+
+    async deletePost(id) {
+        const response = await deletePost(id);
+        return response;
     }
 
     async getPosts(userId) {
@@ -185,6 +190,11 @@ export default class Store {
         } catch (e) {
             console.log(e);
         }
+    }
+
+    async deleteArticle(id) {
+        const response = await deleteArticle(id);
+        return response;
     }
 
     async updateArticle(idArticle, articleName, articleBody, options) {
