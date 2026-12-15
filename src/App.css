@@ -72,3 +72,67 @@ button:disabled:active {
   transform: none;
   cursor: not-allowed;
 }
+
+.content-actions {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.content-actions__toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--col-text-main);
+  font-family: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.content-actions__toggle svg {
+  width: 24px;
+  height: 24px;
+}
+
+.content-actions__toggle:hover,
+.content-actions__toggle[aria-expanded="true"] {
+  background: rgba(215, 211, 227, 0.12);
+}
+
+.content-actions__toggle:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.content-actions__delete {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(215, 211, 227, 0.12);
+  border-radius: 10px;
+  background: var(--col-bg-sections);
+  color: #ff829b;
+  font-family: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.content-actions__delete:hover {
+  background: #312431;
+}
+
+.content-actions__delete svg {
+  width: 18px;
+  height: 18px;
+}

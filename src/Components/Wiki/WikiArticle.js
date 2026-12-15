@@ -1,7 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
 import './Wiki.css';
 import { ReactComponent as EditIcon } from './img/edit_article.svg';
-import { useParams } from 'react-router-dom';
+import { ReactComponent as DeleteIcon } from './img/delete_icon.svg';
+import { ReactComponent as DotsIcon } from './img/menu_dots.svg';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Context } from '../..';
 import ArticlePreviewInput from "./ArticlePreviewInput";
 import ArticleBodyEditor from "./ArticleBodyEditor";
@@ -21,12 +23,15 @@ function WikiArticle() {
     const [isEditing, setIsEditing] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState("");
+    const [isArticleMenuOpen, setIsArticleMenuOpen] = useState(false);
+    const [isDeletingArticle, setIsDeletingArticle] = useState(false);
 
     const currentUserId = Number(localStorage.getItem("userId"));
     const isAuthor = article && Number(article.idUser) === currentUserId && currentUserId > 0;
 
     const {store} = useContext(Context);
-    let params = useParams()
+    let params = useParams();
+    const navigate = useNavigate();
 
     useEffect(() => {
         let active = true;
@@ -75,6 +80,30 @@ function WikiArticle() {
         setPreviewFile(null);
         setError("");
         setIsEditing(false);
+    };
+
+    const handleDeleteArticle = async () => {
+        if (!isAuthor || isDeletingArticle) return;
+        if (!window.confirm("Удалить эту статью?")) return;
+
+        setIsArticleMenuOpen(false);
+        setIsDeletingArticle(true);
+        setError("");
+
+        try {
+            await store.deleteArticle(params.wikiId);
+            navigate("/wiki", { replace: true });
+        } catch (error) {
+            console.error("Ошибка удаления статьи:", error);
+
+            if (error.response?.status === 403) {
+                setError("У вас нет прав на удаление этой статьи");
+            } else {
+                setError("Не удалось удалить статью. Попробуйте ещё раз.");
+            }
+        } finally {
+            setIsDeletingArticle(false);
+        }
     };
 
     const handleUpdateArticle = async (e) => {
@@ -146,7 +175,17 @@ function WikiArticle() {
                 <section className="wiki__main">
                     <h1 className="wiki__heading">ВИКИ «Cogni»
                         {isAuthor && !isEditing && (
-                            <button type="button" className="wiki__icon wiki__edit-button" onClick={startEditing} title="Редактировать статью"><EditIcon /></button>
+                            <span className="wiki__article-actions">
+                                <button type="button" className="wiki__icon wiki__edit-button" onClick={startEditing} title="Редактировать статью"><EditIcon /></button>
+                                <span className="content-actions" onBlur={(e) => {
+                                    if (!e.currentTarget.contains(e.relatedTarget)) {
+                                        setIsArticleMenuOpen(false);
+                                    }
+                                }}>
+                                    <button type="button" className="content-actions__toggle" aria-label="Действия со статьёй" aria-expanded={isArticleMenuOpen} disabled={isDeletingArticle} onClick={() => setIsArticleMenuOpen(open => !open)}><DotsIcon aria-hidden="true" /></button>
+                                    {isArticleMenuOpen && (<button type="button" className="content-actions__delete" onClick={handleDeleteArticle}><DeleteIcon aria-hidden="true" /> Удалить</button>)}
+                                </span>
+                            </span>
                         )}
                     </h1>
 
@@ -173,6 +212,7 @@ function WikiArticle() {
                     ) : (
                         <div className="wiki__write">
                             <h2 className="read-article__heading">{article.articleName}</h2>
+                            {error && (<p className="wiki__edit-error" role="alert">{error}</p>)}
                             {article.articlePreview && (
                                 <ArticleCover src={article.articlePreview} className="wiki__article-cover" alt="Обложка статьи" />
                             )}

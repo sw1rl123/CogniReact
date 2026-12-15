@@ -2,6 +2,8 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import './Profile.css';
 import { ReactComponent as CloseSvg } from './img/close.svg';
 import { ReactComponent as StarSvg } from './img/star.svg';
+import { ReactComponent as DeleteIcon } from './img/delete_icon.svg';
+import { ReactComponent as DotsIcon } from './img/menu_dots.svg';
 import { Context } from '../..';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Placeholder from './img/placeholder.png';
@@ -72,6 +74,10 @@ function Profile() {
   const [userPosts, setUserPosts] = useState([]);
   const [pendingLikes, setPendingLikes] = useState({});
   const [likeErrors, setLikeErrors] = useState({});
+
+  const [openPostMenuId, setOpenPostMenuId] = useState(null);
+  const [deletingPostId, setDeletingPostId] = useState(null);
+  const [postDeleteError, setPostDeleteError] = useState(null);
 
 
   const togglePostLike = async (postId) => {
@@ -441,6 +447,34 @@ function Profile() {
       setIsTagsSaving(false);
     }
   };
+  
+  const handleDeletePost = async (postId) => {
+    if (deletingPostId !== null) return;
+
+    if (!window.confirm('Удалить этот пост?')) return;
+
+    setOpenPostMenuId(null);
+    setDeletingPostId(postId);
+    setPostDeleteError(null);
+
+    try {
+      await store.deletePost(postId);
+
+      setUserPosts(posts => posts.filter(post => post.id !== postId));
+    } catch (error) {
+      console.error('Ошибка удаления поста:', error);
+
+      setPostDeleteError({
+        postId,
+        message: error.response?.status === 403
+          ? 'У вас нет прав на удаление этого поста'
+          : 'Не удалось удалить пост. Попробуйте ещё раз.'
+      });
+    } finally {
+      setDeletingPostId(null);
+    }
+  };
+
 
   const onCreatePost = async (post, postImages) => {
     var response = await store.createPost(post, postImages);
@@ -805,7 +839,24 @@ const sendMessage = async (friendId) => {
                     <p className='posts__name'>{userName + " " + userSurname}</p>
                     <span className='posts__time'>{GetPostTimeStrSincePublication(post.createDate)}</span>
                   </div>
+                  {Number(currentUserId) > 0 && Number(post.idUser) === Number(currentUserId) && (
+                    <div className='posts__actions-menu content-actions' onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget)) {
+                        setOpenPostMenuId(openId => openId === post.id ? null : openId);
+                      }
+                    }}>
+                      <button type='button' className='content-actions__toggle' aria-label='Действия с постом' aria-expanded={openPostMenuId === post.id} disabled={deletingPostId !== null} onClick={() => setOpenPostMenuId(openId => openId === post.id ? null : post.id)}><DotsIcon aria-hidden='true' /></button>
+                      {openPostMenuId === post.id && (
+                        <button type='button' className='content-actions__delete' onClick={() => handleDeletePost(post.id)}><DeleteIcon aria-hidden='true' /> Удалить</button>
+                      )}
+                    </div>
+                  )}
                 </div>
+                {postDeleteError?.postId === post.id && (
+                  <p className='posts__delete-error' role='alert'>
+                    {postDeleteError.message}
+                  </p>
+                )}
                 <div className='posts__post post'>
                     <p className='post__description'>{post.postBody}</p>
                     <ul className='post__list'>
