@@ -216,6 +216,11 @@ export const createPost = async (postText, postImg) => {
     }
 }
 
+export const deletePost = async (id) => {
+    const response = await $api.delete("/Post/DeletePost", { params: { id } });
+    return response;
+}
+
 export const subscribe = async (friendId) => {
     try {
         var URL = "/Friend/Subscribe?friendId=" + friendId;
@@ -274,6 +279,11 @@ export const getCurrentArticle = async (id) => {
     } catch(e) {
         console.error();
     }
+}
+
+export const deleteArticle = async (id) => {
+    const response = await $api.delete("/Article/DeleteArticle", { params: { id } });
+    return response;
 }
 
 export const updateArticle = async (idArticle, articleName, articleBody, { annotation, articlePreviewFile } = {}) => {

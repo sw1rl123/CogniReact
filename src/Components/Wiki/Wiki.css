@@ -608,3 +608,14 @@ pre {
     opacity: 0.6;
     cursor: wait;
 }
+
+.wiki__title {
+    margin: 0;
+    font: inherit;
+}
+
+.wiki__article-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}

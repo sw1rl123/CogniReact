@@ -1173,3 +1173,12 @@
   filter: brightness(var(--press-bright));
   transform: translateY(0) scale(0.98);
 }
+
+.posts__actions-menu {
+    margin-inline-start: auto;
+}
+
+.posts__delete-error {
+    color: #ff829b;
+    font-size: 14px;
+}
