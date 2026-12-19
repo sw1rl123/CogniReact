@@ -5,6 +5,19 @@ import { ReactComponent as CloseSvg } from './img/close.svg';
 import { useNavigate } from 'react-router-dom';
 import bannerPlaceholder from './img/banner-placeholder.png';
 
+const NAME_MAX_LENGTH = 45;
+const SURNAME_MAX_LENGTH = 45;
+const DESCRIPTION_MAX_LENGTH = 500;
+
+const countCharacters = (value) => Array.from(value).length;
+
+function splitProfileName(value) {
+  const fullName = value.trim();
+  const separator = fullName.indexOf(" ");
+  if (separator === -1) return [fullName, ""];
+  return [fullName.slice(0, separator), fullName.slice(separator + 1).trim()];
+}
+
 function Settings() {
 
 
@@ -19,7 +32,7 @@ function Settings() {
   const [userBannerImage, setUserBannerImage] = useState(null);
   const [userTypeMBTI, setUserTypeMBTI] = useState(null);
 
-  const [space, setSpace] = useState(" ");
+  const [nameDraft, setNameDraft] = useState(null);
 
   const [editNameStatus, setEditNameStatus] = useState("Изменить");
   const [editDescStatus, setEditDescStatus] = useState("Изменить");
@@ -44,65 +57,58 @@ function Settings() {
 
   const inputRef = useRef();
 
-  const setNewName = (e) => {
-    if (e.indexOf(' ') !== -1) {
-        setSpace(" ");
-        setUserName(e.substring(0, e.indexOf(' ')));
-        setUserSurname(e.substring(e.indexOf(' ') + 1));
-    } else {
-        setSpace("");
-        setUserName(e);
-        setUserSurname("");
-    }
+  const displayName = nameDraft ?? [userName, userSurname].filter(Boolean).join(" ");
 
-    const separatorIndex = e.indexOf(' ');
-    const name = (separatorIndex === -1 ? e : e.substring(0, separatorIndex)).trim();
-    const surname = separatorIndex === -1 ? "" : e.substring(separatorIndex + 1).trim();
-    if (name.length <= 45) {
-        setNameError("");
+  const setNewName = (value) => {
+    setNameDraft(value);
+    const [name, surname] = splitProfileName(value);
+    if (countCharacters(name) <= NAME_MAX_LENGTH) {
+      setNameError("");
     }
-    if (surname.length <= 45) {
-        setSurnameError("");
+    if (countCharacters(surname) <= SURNAME_MAX_LENGTH) {
+      setSurnameError("");
     }
-  }
+  };
 
-  const setNewDesc = (e) => {
-    setUserDescription(e);
-    if (e.trim().length <= 500) {
-        setDescriptionError("");
+  const setNewDesc = (value) => {
+    setUserDescription(value);
+    if (countCharacters(value.trim()) <= DESCRIPTION_MAX_LENGTH) {
+      setDescriptionError("");
     }
-  }
+  };
 
   const setStatusName = () => {
-    if (editNameStatus == 'Сохранить') {
-      const trimmedUserName = userName.trim();
-      const trimmedUserSurname = userSurname.trim();
-      const isNameInvalid = trimmedUserName.length > 45;
-      const isSurnameInvalid = trimmedUserSurname.length > 45;
-      setNameError(isNameInvalid ? "Имя должно быть не длиннее 45 символов." : "");
-      setSurnameError(isSurnameInvalid ? "Фамилия должна быть не длиннее 45 символов." : "");
-      if (isNameInvalid || isSurnameInvalid) {
-          return;
-      }
-      updateUserName(trimmedUserName, trimmedUserSurname);
-    } else {
-      setEditNameStatus('Сохранить');
+    if (editNameStatus !== "Сохранить") {
+      setEditNameStatus("Сохранить");
+      return;
     }
-  }
+
+    const [name, surname] = nameDraft === null
+      ? [(userName ?? "").trim(), (userSurname ?? "").trim()]
+      : splitProfileName(nameDraft);
+    const isNameInvalid = countCharacters(name) > NAME_MAX_LENGTH;
+    const isSurnameInvalid = countCharacters(surname) > SURNAME_MAX_LENGTH;
+    setNameError(isNameInvalid ? `Имя должно быть не длиннее ${NAME_MAX_LENGTH} символов.` : "");
+    setSurnameError(isSurnameInvalid ? `Фамилия должна быть не длиннее ${SURNAME_MAX_LENGTH} символов.` : "");
+    if (isNameInvalid || isSurnameInvalid) return;
+
+    updateUserName(name, surname);
+  };
 
   const setStatusDesc = () => {
-    if(editDescStatus == 'Сохранить') {
-      const trimmedUserDescription = userDescription.trim();
-      setDescriptionError("");
-      if (trimmedUserDescription.length > 500) {
-        setDescriptionError("Описание должно быть не длиннее 500 символов.");
-        return;
-      }
-      updateUserDesc(trimmedUserDescription);
-    } else {
-      setEditDescStatus('Сохранить');
+    if (editDescStatus !== "Сохранить") {
+      setEditDescStatus("Сохранить");
+      return;
     }
-  }
+
+    const description = (userDescription ?? "").trim();
+    if (countCharacters(description) > DESCRIPTION_MAX_LENGTH) {
+      setDescriptionError(`Описание должно быть не длиннее ${DESCRIPTION_MAX_LENGTH} символов.`);
+      return;
+    }
+    setDescriptionError("");
+    updateUserDesc(description);
+  };
 
   const showModel = (value) => {
     if (value == 1) {
@@ -431,7 +437,7 @@ function Settings() {
               <span className="human__mbti"></span>
             </div>
             <div className="human__right">
-              <h1 className='human__name'><input className="human__name-input" onChange={(e) => setNewName(e.target.value)} id="human-name-edit" value={userName + space + userSurname }></input><label onClick={setStatusName} htmlFor="human-name-edit" className='human__name-edit'>{editNameStatus}</label></h1>
+              <h1 className='human__name'><input className="human__name-input" onChange={(e) => setNewName(e.target.value)} id="human-name-edit" value={displayName}></input><label onClick={setStatusName} htmlFor="human-name-edit" className='human__name-edit'>{editNameStatus}</label></h1>
               {nameError && <p className="settings__field-error">{nameError}</p>}
               {surnameError && <p className="settings__field-error">{surnameError}</p>}
               <p className='human__description'><span className='human__description-text'><textarea autoComplete="none" className="human__description-input" onChange={(e) => setNewDesc(e.target.value)} id="human-desc-edit" value={userDescription}></textarea></span><label onClick={setStatusDesc} htmlFor="human-desc-edit" className='human__description-edit'>{editDescStatus}</label></p>
