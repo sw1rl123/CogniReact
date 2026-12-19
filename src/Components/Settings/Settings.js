@@ -28,6 +28,9 @@ function Settings() {
   const [userNewPassword, setUserNewPassword] = useState("");
   const [saveError, setSaveError] = useState("");
   const [passwordError, setPasswordError] = useState("");
+  const [nameError, setNameError] = useState("");
+  const [surnameError, setSurnameError] = useState("");
+  const [descriptionError, setDescriptionError] = useState("");
 
   const [isLoading, setIsLoading] = useState(true);
 
@@ -42,25 +45,46 @@ function Settings() {
   const inputRef = useRef();
 
   const setNewName = (e) => {
-      if (e.indexOf(' ') !== -1) {
-          setSpace(" ");
-          setUserName(e.substring(0, e.indexOf(' ')));
-          setUserSurname(e.substring(e.indexOf(' ') + 1));
-      } else {
-          setSpace("");
-          setUserName(e);
-          setUserSurname("");
-      }
+    if (e.indexOf(' ') !== -1) {
+        setSpace(" ");
+        setUserName(e.substring(0, e.indexOf(' ')));
+        setUserSurname(e.substring(e.indexOf(' ') + 1));
+    } else {
+        setSpace("");
+        setUserName(e);
+        setUserSurname("");
+    }
+
+    const separatorIndex = e.indexOf(' ');
+    const name = (separatorIndex === -1 ? e : e.substring(0, separatorIndex)).trim();
+    const surname = separatorIndex === -1 ? "" : e.substring(separatorIndex + 1).trim();
+    if (name.length <= 45) {
+        setNameError("");
+    }
+    if (surname.length <= 45) {
+        setSurnameError("");
+    }
   }
 
   const setNewDesc = (e) => {
     setUserDescription(e);
+    if (e.trim().length <= 500) {
+        setDescriptionError("");
+    }
   }
 
   const setStatusName = () => {
-    if(editNameStatus == 'Сохранить') {
-      // проверку сюда добавить
-      updateUserName(userName, userSurname);
+    if (editNameStatus == 'Сохранить') {
+      const trimmedUserName = userName.trim();
+      const trimmedUserSurname = userSurname.trim();
+      const isNameInvalid = trimmedUserName.length > 45;
+      const isSurnameInvalid = trimmedUserSurname.length > 45;
+      setNameError(isNameInvalid ? "Имя должно быть не длиннее 45 символов." : "");
+      setSurnameError(isSurnameInvalid ? "Фамилия должна быть не длиннее 45 символов." : "");
+      if (isNameInvalid || isSurnameInvalid) {
+          return;
+      }
+      updateUserName(trimmedUserName, trimmedUserSurname);
     } else {
       setEditNameStatus('Сохранить');
     }
@@ -68,7 +92,13 @@ function Settings() {
 
   const setStatusDesc = () => {
     if(editDescStatus == 'Сохранить') {
-      updateUserDesc(userDescription);
+      const trimmedUserDescription = userDescription.trim();
+      setDescriptionError("");
+      if (trimmedUserDescription.length > 500) {
+        setDescriptionError("Описание должно быть не длиннее 500 символов.");
+        return;
+      }
+      updateUserDesc(trimmedUserDescription);
     } else {
       setEditDescStatus('Сохранить');
     }
@@ -402,7 +432,10 @@ function Settings() {
             </div>
             <div className="human__right">
               <h1 className='human__name'><input className="human__name-input" onChange={(e) => setNewName(e.target.value)} id="human-name-edit" value={userName + space + userSurname }></input><label onClick={setStatusName} htmlFor="human-name-edit" className='human__name-edit'>{editNameStatus}</label></h1>
+              {nameError && <p className="settings__field-error">{nameError}</p>}
+              {surnameError && <p className="settings__field-error">{surnameError}</p>}
               <p className='human__description'><span className='human__description-text'><textarea autoComplete="none" className="human__description-input" onChange={(e) => setNewDesc(e.target.value)} id="human-desc-edit" value={userDescription}></textarea></span><label onClick={setStatusDesc} htmlFor="human-desc-edit" className='human__description-edit'>{editDescStatus}</label></p>
+              {descriptionError && <p className="settings__field-error">{descriptionError}</p>}
             </div>
           </section>
         {saveError && <p className="settings__profile-error" role="alert">{saveError}</p>}

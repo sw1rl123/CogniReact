@@ -76,7 +76,8 @@
 }
 
 .settings__human {
-    height: 150px;
+    min-height: 150px;
+    height: auto;
     margin-bottom: 0;
 }
 
@@ -149,8 +150,9 @@
 
 .human__name {
     font-weight: 600;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
     font-size: 23px;
+    position: relative;
 }
 
 .human__name:has(.human__name-edit) {
@@ -172,14 +174,15 @@
     font-size: 16px;
     width: 100%;
     line-height: 1.2em;
+    margin-bottom: 10px;
+    margin-left: -146px;
 }
 
 .human__description:has(.human__description-edit) {
     color: var(--col-text-main);
-    position: absolute;
-    margin-top: -10px;
+    position: relative;
+    margin-top: 0;
     height: 75px;
-    left: 20px;
     width: 525px;
     background: var(--col-bg-edit);
     padding: 5px 15px;
@@ -443,6 +446,20 @@
     font-size: 12px;
     line-height: 1.4;
     overflow-wrap: anywhere;
+}
+
+.settings__field-error {
+    display: block;
+    color: #ff8585;
+    margin: 2px 0 10px;
+    font-family: Montserrat, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.human__right > .settings__field-error:last-child {
+    margin-left: -146px;
 }
 
 .settings__password-error {
