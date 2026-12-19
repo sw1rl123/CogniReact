@@ -69,7 +69,7 @@
 
 .profile__human.human {
     height: auto;
-    min-height: 150px;
+    min-height: 130px;
 }
 
 .human__left {
@@ -146,7 +146,12 @@
 }
 
 .profile__human .human__description {
+    margin-bottom: 0;
     overflow-wrap: anywhere;
+}
+
+.profile__human .human__description:not(:empty) + .human__buttons {
+    margin-top: 12px;
 }
 
 .human__buttons {
@@ -412,11 +417,13 @@
 
 .modal--bg.modal--bg-tags {
     inset: 0;
-    width: 100vw;
+    width: auto;
+    height: auto;
     margin: 0;
+    padding: 24px 16px 16px;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    overflow: auto;
+    z-index: 20;
 }
 
 .modal {
@@ -574,10 +581,13 @@
 }
 
 .tags {
-    position: relative;
-    width: min(520px, calc(100vw - 32px));
-    max-height: calc(100dvh - 36px);
-    margin-top: 36px;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: min(520px, 100%);
+    height: min(658px, 100%);
+    min-height: 260px;
+    margin: auto;
 }
 
 .tags__wrapper {
@@ -591,23 +601,19 @@
     border: 2px solid var(--col-addons);
     color: var(--col-text-main);
     font-family: Montserrat;
-    z-index: 4;
+    flex: 1 1 auto;
     width: 100%;
-    height: min(600px, calc(100dvh - 80px));
     min-height: 0;
-    max-height: calc(100dvh - 80px);
-    overflow: hidden;
+    overflow: auto;
 }
 
 .tags__bookmarks {
     display: flex;
-    position: absolute;
-    top: -57px;
-    left: 18px;
-    z-index: 2;
-    gap: 18px;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 8px 18px;
     margin: 0;
-    padding: 0;
+    padding: 0 18px;
     list-style: none;
 }
 
@@ -1052,9 +1058,8 @@
 
 @media (max-width: 560px) {
     .tags__bookmarks {
-        top: -47px;
-        left: 10px;
         gap: 8px;
+        padding-inline: 10px;
     }
 
     .tags__bookmark-button {

@@ -1,4 +1,5 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import './Profile.css';
 import { ReactComponent as CloseSvg } from './img/close.svg';
 import { ReactComponent as StarSvg } from './img/star.svg';
@@ -550,7 +551,7 @@ const sendMessage = async (friendId) => {
         </form>
         </div>
       }
-      {isTagsShow && 
+      {isTagsShow && createPortal(
         <div className="modal--bg modal--bg-tags">
           <section className="profile__tags tags" aria-label="Теги профиля">
             <ul className="tags__bookmarks" aria-label="Закладки увлечений">
@@ -795,8 +796,9 @@ const sendMessage = async (friendId) => {
               )}
             </div>
           </section>
-        </div>
-      }
+        </div>,
+        document.body
+      )}
       <div className="profile__main">
         <section className="profile__bg">
           <img className="profile__bg--img" src={userBannerImage || bannerPlaceholder} onError={(e) => {e.currentTarget.onerror = null; e.currentTarget.src = bannerPlaceholder;}} alt=""/>
