@@ -65,8 +65,9 @@ export const endUserSession = () => {
 
 $api.interceptors.response.use((response) => response, async (error) => {
     const originalRequest = error.config;
+    const hasRefreshToken = Boolean(localStorage.getItem("rToken"));
     if (error.response?.status !== 401 || !originalRequest || originalRequest.skipAuthRefresh
-        || logoutRequest || originalRequest.sessionVersion !== sessionVersion) {
+        || logoutRequest || originalRequest.sessionVersion !== sessionVersion || !hasRefreshToken) {
         throw error;
     }
 
@@ -87,6 +88,20 @@ $api.interceptors.response.use((response) => response, async (error) => {
     if (originalRequest.sessionVersion !== sessionVersion) throw error;
     return $api.request(originalRequest);
 });
+
+export const uploadChatFiles = (files) => {
+    const formData = new FormData();
+
+    for (const file of files) {
+        formData.append("files", file);
+    }
+
+    return $api.post("/chat/files/upload", formData, {
+        headers: {
+            "Content-Type": "multipart/form-data",
+        },
+    });
+};
 
 export const getTagCatalog = () => $api.get("/UserTag/GetTagCatalog");
 

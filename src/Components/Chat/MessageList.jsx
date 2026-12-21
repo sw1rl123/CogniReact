@@ -11,8 +11,10 @@ import { Context } from "../..";
 import { useNavigate } from 'react-router-dom';
 import { HubConnectionState } from "@microsoft/signalr";
 
+import { uploadChatFiles } from '../../services/user';
+
 // chatId is very important! We cant get it from chatObject due query param
-export default function MessageList({chatId, getUsername, chatObject, userId, onClose, chatMsgs, connectionRef, startDmOnMessage, runMessageAction}) {
+export default function MessageList({chatId, getUsername, chatObject, userId, onClose, chatMsgs, lastReadByOther = 0, connectionRef, startDmOnMessage, runMessageAction}) {
     const [inputText, setInputText] = useState("");
     const [ext, setExt] = useState([]);
 
@@ -26,11 +28,15 @@ export default function MessageList({chatId, getUsername, chatObject, userId, on
         console.log("sendMSG", message);
         setInputText("");
         if (message != "" || (ext != null && ext.length > 0)) {
-            // scrollToBottom();
-            if (startDmOnMessage) {
-                connectionRef.current.invoke("startDm", chatId, message);
-            } else {
-                connectionRef.current.invoke("sendMsg", chatId, message, ext)
+            try {
+                if (startDmOnMessage) {
+                    await connectionRef.current.invoke("StartDm", String(chatId), message);
+                } else {
+                    await connectionRef.current.invoke("SendMsg", String(chatId), message, ext ?? []);
+                }
+            } catch (error) {
+                console.error("Ошибка отправки сообщения:", error);
+                showToast("Не удалось отправить сообщение");
             }
         }
     }
@@ -68,28 +74,24 @@ export default function MessageList({chatId, getUsername, chatObject, userId, on
         }
         uploadFiles(files, as_media);
     }
-    const uploadFiles = async (files, as_media=false) => {
-        const formData = new FormData();
-        for (let i = 0; i < files.length; i++) {
-            formData.append("files", files[i]);
+    const uploadFiles = async (files, as_media = false) => {
+    try {
+        const response = await uploadChatFiles(files);
+        const data = response.data;
+
+        console.log("Files uploaded successfully:", data);
+
+        let links = data.links;
+        if (!as_media) {
+            links = data.links.map(l => "FILE::" + l);
         }
-        try {
-            const response = await fetch(`${COGNI_API_URL}/chat/files/upload`, {
-                method: "POST",
-                body: formData
-            });
-            if (!response.ok) {
-                throw new Error("Upload failed");
-            }
-            const data = await response.json();
-            console.log("Files uploaded successfully:", data);
-            var links = data.links
-            if (!as_media) {links = data.links.map(l => "FILE::" + l);}
-            sendMessage(links);
-        } catch (error) {
-            showToast("Error uploading files: " + error.message);
-        }
+
+        sendMessage(links);
+    } catch (error) {
+        console.error("File upload error:", error.response?.data || error);
+        showToast("Error uploading files: " + (error.response?.status || error.message));
     }
+};
 
     let dmUser = chatObject == null ? chatId : chatObject.isDm ? (chatObject.members[0] == userId ? chatObject.members[1] : chatObject.members[0]) : null;
 
@@ -199,6 +201,11 @@ export default function MessageList({chatId, getUsername, chatObject, userId, on
         const fetchUsers = async () => {
             setIsLoading(true);
             try {
+            if (!dmUser) {
+                setUsersAvatars(new Map());
+                setUsersMBTI(new Map());
+                return;
+            }
             const users = await store.getAllUsersChats([dmUser]);
             var idToPicture = new Map();
             var idToMBTI = new Map();
@@ -249,14 +256,14 @@ export default function MessageList({chatId, getUsername, chatObject, userId, on
         <section className="messages__chat" id="messages">
             <div className="chat__header">
                 <ArrowIcon className="chat__icon" onClick={(e) => onClose()}/>
-                     <img onClick={(e) => toProfile(dmUser)} className="chat__img" src={usersAvatars.get(dmUser.toString()) ? usersAvatars.get(dmUser.toString()) : Placeholder}></img>
+                     <img onClick={(e) => dmUser && toProfile(dmUser)} className="chat__img" src={dmUser && usersAvatars.get(dmUser.toString()) ? usersAvatars.get(dmUser.toString()) : Placeholder} style={{cursor: dmUser ? "pointer" : "default"}}></img>
                      <div className="chat__info">
                         <h2 className="chat__name">{chatName}</h2>
-                        <span className={`chat__status ${isTyping ? "chat__status--typing" : isOnline ? "chat__status--online" : "" }`}>
-                            {isTyping ? "печатает…" : isOnline ? "в сети" : "не в сети"}
+                        <span className={`chat__status ${dmUser ? (isTyping ? "chat__status--typing" : isOnline ? "chat__status--online" : "") : ""}`}>
+                            {dmUser ? (isTyping ? "печатает…" : isOnline ? "в сети" : "не в сети") : `${chatObject?.members?.length ?? 0} участников`}
                         </span>
                      </div>
-                     <span className="chat__type">{usersMBTI.get(dmUser.toString())}</span>
+                     <span className="chat__type">{dmUser ? usersMBTI.get(dmUser.toString()) : ""}</span>
             </div>
             <div className="chat__dialog">
                 {Object.entries(chatMsgs).filter(([, msg]) =>
@@ -268,16 +275,19 @@ export default function MessageList({chatId, getUsername, chatObject, userId, on
                             key={id}
                             messageObject={msg}
                             userId={userId}
+                            lastReadByOther={lastReadByOther}
                             runMessageAction={runMessageAction}
                         />
                     ))}
             </div>
-            <div className='chat__write'>
+            <form className='chat__write' onSubmit={(e) => { e.preventDefault(); sendMessage(); }}>
                 <input className="chat__input" value={inputText} onChange={handleInputChange} placeholder="Сообщение"></input>
-                <SubmitIcon onClick={(e) => sendMessage()} style={{width: "32px", height: "32px"}}/>
-                <SubmitIcon onClick={(e) => {document.getElementById("media-input").click()}} style={{width: "32px", height: "32px", rotate: "45deg"}}/>
+                <button type="submit" style={{background: "none", border: "none", padding: 0, cursor: "pointer", display: "flex", alignItems: "center"}} aria-label="Отправить сообщение">
+                    <SubmitIcon style={{width: "32px", height: "32px"}}/>
+                </button>
+                <SubmitIcon onClick={(e) => {document.getElementById("media-input").click()}} style={{width: "32px", height: "32px", rotate: "45deg", cursor: "pointer"}}/>
                 {/* <SubmitIcon onClick={(e) => {document.getElementById("files-input").click()}} style={{width: "32px", height: "32px"}}/> */}
-            </div>
+            </form>
             <input type="file" id="files-input" multiple style={{display: "none"}} onChange={(e) => sendFiles(e, false)}/>
             <input type="file" id="media-input" multiple style={{display: "none"}} onChange={(e) => sendFiles(e, true)}/>
         </section>

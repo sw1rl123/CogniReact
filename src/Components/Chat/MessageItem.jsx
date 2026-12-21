@@ -4,7 +4,7 @@ import "./Messages.css"
 import { MINIO_API_URL } from '../../services/globals';
 import { getFileExtension } from './MessageList';
 
-export default function MessageItem({userId, messageObject, runMessageAction}) {
+export default function MessageItem({userId, messageObject, lastReadByOther = 0, runMessageAction}) {
     const [isEditing, setIsEditing] = useState(false);
     const [showActions, setShowActions] = useState(false);
     const [editText, setEditText] = useState(messageObject.msg);
@@ -130,7 +130,17 @@ export default function MessageItem({userId, messageObject, runMessageAction}) {
                         <span>{messageObject.msg}</span>
                         {messageObject.attachments?.map(link => createMediaComponent(link))}
                         {messageObject.isEdited && (<span className="chat__edited">изменено</span>)}
-                        <span className="chat__time">{dateTimeStr}</span>
+                        <span className="chat__time">
+                            {dateTimeStr}
+                            {isOwn && (
+                                <span
+                                    className={`chat__ticks ${Number(messageObject.messageId) <= Number(lastReadByOther) ? "chat__ticks--read" : ""}`}
+                                    title={Number(messageObject.messageId) <= Number(lastReadByOther) ? "Прочитано" : "Отправлено"}
+                                >
+                                    {Number(messageObject.messageId) <= Number(lastReadByOther) ? "✓✓" : "✓"}
+                                </span>
+                            )}
+                        </span>
                         {isOwn && (
                             <div className="chat__message-actions">
                                 <button
@@ -169,16 +179,19 @@ export default function MessageItem({userId, messageObject, runMessageAction}) {
 }
 
 
+
 function createMediaComponent(fileLink) {
     const extension = getFileExtension(fileLink);
     const fullLink = `${MINIO_API_URL}${fileLink}`;
+
     if (['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'].includes(extension)) {
         return (
             <div key={fullLink} className="media-component image flex">
-                <img src={fileLink} alt="Image" class="image" />
+                <img src={fullLink} alt="Image" className="image" />
             </div>
         );
     }
+
     if (['mp4', 'webm', 'ogg', 'avi'].includes(extension)) {
         return (
             <div key={fullLink} className="media-component video flex">
@@ -188,6 +201,7 @@ function createMediaComponent(fileLink) {
             </div>
         );
     }
+
     if (['mp3', 'ogg', 'wav', 'aac'].includes(extension)) {
         return (
             <div key={fullLink} className="media-component audio flex">
@@ -197,9 +211,19 @@ function createMediaComponent(fileLink) {
             </div>
         );
     }
+
+    const fileName = decodeURIComponent(
+        fileLink.split('/').pop().split('?')[0]
+    );
+
     return (
-        <div key={fullLink} className="media-component unsupported">
-            Unsupported media type: {extension}
+        <div key={fullLink} className="media-component file">
+            <span className="file-extension">
+                {extension.toUpperCase() || 'FILE'}
+            </span>
+            <a href={fullLink} target="_blank" rel="noopener noreferrer" download>
+                {fileName || 'Скачать файл'}
+            </a>
         </div>
     );
 }
