@@ -152,15 +152,24 @@
     font-size: 10px;
 }
 
+.article__heading,
+.article__description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    margin-inline: 10px;
+}
+
 .article__heading {
-    margin-left: 10px;
+    -webkit-line-clamp: 2;
     font-size: 17px;
     margin-bottom: 10px;
     line-height: 20px;
 }
 
 .article__description {
-    margin-left: 10px;
+    -webkit-line-clamp: 3;
     font-size: 10px;
     line-height: 15px;
 }
