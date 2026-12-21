@@ -8,6 +8,7 @@
 .profile__main {
     max-width: 560px;
     width: 100%;
+    min-width: 0;
 }
 
 .profile__bg {
@@ -362,47 +363,191 @@
 .addons {
     display: flex;
     flex-direction: column;
-    width: 230px;
+    flex: 0 0 min(230px, 30%);
+    gap: 16px;
 }
 
 .addons__friends {
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
+    height: 200px;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--col-addons-dark);
+    border-radius: 20px;
+    background: var(--col-bg-sections);
 }
 
 .addons__heading {
-    margin-bottom: 15px;
-    background: var(--col-bg-sections);
-    padding: 15px 20px;
-    font-size: 19;
+    font-size: 19px;
+    line-height: 24px;
     font-family: Montserrat;
     font-weight: 600;
     color: var(--col-text-main);
-    border-radius: 20px;
     cursor: pointer;
+}
+
+.addons__compatibility {
+    overflow: hidden;
+    border: 1px solid var(--col-addons-dark);
+    border-radius: 20px;
+    background: var(--col-bg-sections);
+    color: var(--col-text-main);
+    font-family: Montserrat, sans-serif;
+}
+
+.addons__compatibility-summary {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: 16px;
+    color: #fff;
+    background: linear-gradient(155deg, #8173ae, #65538f);
+    text-align: center;
+}
+
+.addons__compatibility-summary h2 {
+    margin: 0;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+.addons__compatibility-people {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.addons__compatibility-avatar {
+    display: block;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.addons__compatibility-connection {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.addons__compatibility-connection::before,
+.addons__compatibility-connection::after {
+    content: "";
+    width: 13px;
+    border-top: 2px dotted currentColor;
+}
+
+.addons__compatibility-connection svg {
+    width: 19px;
+    height: 19px;
+}
+
+.addons__compatibility-connection svg path {
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+.addons__compatibility-score {
+    margin: 0;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.addons__compatibility-badge {
+    margin: 0;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #ece7fa;
+    color: #49396e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.addons__compatibility-details {
+    display: grid;
+    gap: 12px;
+    padding: 13px 12px 15px;
+}
+
+.addons__compatibility-metric {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 6px 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
+
+.addons__compatibility-metric strong {
+    white-space: nowrap;
+}
+
+.addons__compatibility-meter {
+    grid-column: 1 / -1;
+    appearance: none;
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 8px;
+    background: #ece7fa;
+}
+
+.addons__compatibility-meter::-webkit-progress-bar {
+    border-radius: 8px;
+    background: #ece7fa;
+}
+
+.addons__compatibility-meter::-webkit-progress-value {
+    border-radius: 8px;
+    background: linear-gradient(90deg, #7daf83, #8c75c9);
+}
+
+.addons__compatibility-meter::-moz-progress-bar {
+    border-radius: 8px;
+    background: linear-gradient(90deg, #7daf83, #8c75c9);
+}
+
+.addons__compatibility-hint,
+.addons__compatibility-status {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.addons__compatibility-hint {
+    color: var(--col-text-little);
+    font-style: italic;
 }
 
 .addons__list {
     display: grid;
-    grid-template-columns: repeat(3, 70px);
-    grid-template-rows: repeat(2, 70px);
-    gap: 10px;
-    height: 150px;
-    overflow: hidden;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    list-style: none;
 }
 
 .addons__item {
+    aspect-ratio: 1;
     cursor: pointer;
-    border-radius: 20px;
+    border-radius: 50%;
     overflow: hidden;
 }
 
 .addons__image {
-    width: 70px;
     background: url("./img/placeholder.png") center / cover;
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
 }
 
 .modal--bg {

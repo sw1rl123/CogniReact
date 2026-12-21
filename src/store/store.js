@@ -1,11 +1,16 @@
 import { createUser, loginUser, checkUser } from "../services/auth.js";
-import { checkSubscribe, getAllUsersChats, getCurrentArticle, getTagCatalog, getUserTagSelection, setUserTagSelection, subscribe, unSubscribe } from "../services/user.js";
+import { checkSubscribe, getAllUsersChats, getCompatibilityWithUser, getCurrentArticle, getTagCatalog, getUserTagSelection, setUserTagSelection, subscribe, unSubscribe } from "../services/user.js";
 import { getAllArticles } from "../services/user.js";
 import { createNewArticle, deleteArticle, deletePost, togglePostReaction } from "../services/user.js";
 import { getUserById, getUserPosts, getUserFriends, getAllUsers, updateUserNickname, getUserFriendsFull, getUsersFromName, getUserFriendsAmount, createPost, updateImageAvatar, updateImageBanner, updateUserDescription, updateUserPassword, updateUserMbti, updateArticle} from "../services/user.js";
 import { endUserSession, removeImageAvatar, removeImageBanner } from "../services/user.js";
 
 export default class Store {
+
+    async getCompatibilityWithUser(targetUserId, signal) {
+        const response = await getCompatibilityWithUser(targetUserId, signal);
+        return response.data;
+    }
 
     async getTagCatalog() {
         const response = await getTagCatalog();

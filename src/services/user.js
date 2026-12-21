@@ -103,6 +103,9 @@ export const uploadChatFiles = (files) => {
     });
 };
 
+export const getCompatibilityWithUser = (targetUserId, signal) =>
+    $api.get("/Mbti/GetCompatibilityWithUser", { params: { targetUserId }, signal });
+
 export const getTagCatalog = () => $api.get("/UserTag/GetTagCatalog");
 
 export const getUserTagSelection = (userId) =>

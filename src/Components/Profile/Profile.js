@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './Profile.css';
+import ProfileCompatibility from "./ProfileCompatibility";
 import { ReactComponent as CloseSvg } from './img/close.svg';
 import { ReactComponent as StarSvg } from './img/star.svg';
 import { ReactComponent as DeleteIcon } from './img/delete_icon.svg';
@@ -135,6 +136,7 @@ function Profile() {
   const [tagCatalog, setTagCatalog] = useState([]);
   const [tagSelection, setTagSelection] = useState({ categoryIds: [], tagIds: [] });
   const [viewerTagSelection, setViewerTagSelection] = useState({ categoryIds: [], tagIds: [] });
+  const [comparisonProfileId, setComparisonProfileId] = useState(null);
   const [tagDraft, setTagDraft] = useState({ categoryIds: [], tagIds: [] });
   const [tagPage, setTagPage] = useState(0);
   const [activeHobbyId, setActiveHobbyId] = useState(null);
@@ -249,7 +251,7 @@ function Profile() {
 
       try {
         const friends = await store.getFriends(userId);
-        setUserFriends(friends);
+        setUserFriends(friends ?? []);
       } catch (error) {
           console.error("Failed to fetch user data:", error);
       } finally {
@@ -324,6 +326,7 @@ function Profile() {
               categoryIds: viewerSelection.categoryIds || [],
               tagIds: viewerSelection.tagIds || []
             });
+            setComparisonProfileId(params.userId);
           }
         }
       })
@@ -900,14 +903,24 @@ const sendMessage = async (friendId) => {
         <section className='addons__friends'>
             <Link to={"/profile/" + userId + "/friends"} className='addons__heading'>Друзья {userFriendsAmount}</Link>
             <ul className='addons__list'>
-            {userFriends.map(friend =>
+            {userFriends.slice(0, 6).map(friend =>
               <li key={friend.id} className='addons__item' onClick={(e) => toProfile(friend.id)}>
                 <img className='addons__image' src={friend.url ? friend.url : Placeholder} alt=" "></img>
               </li>
             )}
             </ul>
         </section>
-        <section className='addons__more'></section>
+        {currentUserId && Number(params.userId) > 0 && Number(params.userId) !== Number(currentUserId) && (
+          <ProfileCompatibility
+            key={params.userId}
+            targetUserId={params.userId}
+            viewerId={currentUserId}
+            targetAvatar={String(userId) === String(params.userId) ? userImage : null}
+            interests={comparisonProfileId === params.userId ? {
+              profile: tagSelection, viewer: viewerTagSelection, catalog: tagCatalog
+            } : null}
+          />
+        )}
       </div>
     </div>
   );
