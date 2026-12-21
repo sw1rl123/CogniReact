@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './Profile.css';
 import ProfileCompatibility from "./ProfileCompatibility";
@@ -50,6 +50,58 @@ function GetPostTimeStrSincePublication(timeStr) {
 
     return `${parts.day} ${parts.month} ${parts.year} в ${parts.hour}:${parts.minute}`;
 };
+
+function HobbyList({ hobbies, onMore }) {
+  const listRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const items = Array.from(list.children);
+    const more = items.pop();
+
+    function fitRows() {
+      more.hidden = true;
+      items.forEach(item => { item.hidden = false; });
+      if (!items.length) return;
+
+      // Measure the tags without reserving space for the button.
+      const firstTop = items[0].offsetTop;
+      const second = items.find(item => item.offsetTop > firstTop);
+      if (!second) return;
+      const secondTop = second.offsetTop;
+      let count = items.findIndex(item => item.offsetTop > secondTop);
+      if (count === -1) return;
+
+      for (let i = count; i < items.length; i++) items[i].hidden = true;
+      more.hidden = false;
+      while (count && more.offsetTop > secondTop) {
+        items[--count].hidden = true;
+      }
+    }
+
+    fitRows();
+    const observer = new ResizeObserver(fitRows);
+    observer.observe(list);
+    document.fonts?.addEventListener('loadingdone', fitRows);
+    return () => {
+      observer.disconnect();
+      document.fonts?.removeEventListener('loadingdone', fitRows);
+    };
+  }, [hobbies]);
+
+  return (
+    <ul className="hobbies__list" ref={listRef}>
+      {hobbies.map(hobby => (
+        <li key={hobby.key} className={"hobbies__item" + (hobby.shared ? " hobbies__item--shared" : "")}>
+          <span>#{hobby.name}</span>
+        </li>
+      ))}
+      <li hidden>
+        <button type="button" className="hobbies__more" onClick={onMore} aria-label="Все увлечения">…</button>
+      </li>
+    </ul>
+  );
+}
 
 function Profile() {
   const fixedHobbyNames = ['Музыка', 'Медиа', 'Творчество', 'Игры', 'Спорт'];
@@ -157,6 +209,26 @@ function Profile() {
     .flatMap(category => category.tags || [])
     .filter(tag => tagSelection.tagIds.includes(tag.id))
     .sort((first, second) => tagSelection.tagIds.indexOf(first.id) - tagSelection.tagIds.indexOf(second.id));
+  const canCompareHobbies = Boolean(currentUserId)
+    && String(params.userId) !== String(currentUserId)
+    && comparisonProfileId === params.userId;
+  const profileCategories = selectedProfileCategories.map(category => ({
+    key: "category-" + category.id,
+    name: category.name,
+    shared: canCompareHobbies && viewerTagSelection.categoryIds.includes(category.id),
+  }));
+  const profileTags = selectedProfileTags.map(tag => ({
+    key: "tag-" + tag.id,
+    name: tag.nameTag,
+    shared: canCompareHobbies && viewerTagSelection.tagIds.includes(tag.id),
+  }));
+  const sharedHobbies = [...profileCategories, ...profileTags].filter(hobby => hobby.shared);
+  const sharedHobbyCount = sharedHobbies.length;
+  const orderedHobbies = [
+    ...sharedHobbies,
+    ...profileCategories.filter(hobby => !hobby.shared),
+    ...profileTags.filter(hobby => !hobby.shared),
+  ];
   const activeHobbyCategories = tagCatalog
     .find(hobby => hobby.id === activeHobbyId)?.categories || [];
   const fixedHobbies = fixedHobbyNames
@@ -818,15 +890,17 @@ const sendMessage = async (friendId) => {
             {userId != currentUserId && <div className='human__buttons'><button onClick={(e) => subscribe(userId)} className='human__button-addFriend'>{isFrinedsText}</button><button onClick={(e) => sendMessage(userId)} className='human__button-sendMessage'>сообщение</button></div>}
           </div>
         </section>
-        <section className='profile__hobbies hobbies'>
-          <h2 className='hobbies__heading'>Увлечения</h2>
-          <ul className="hobbies__list">
-            {selectedProfileCategories.slice(0, Math.max(0, 6 - selectedProfileTags.length))
-              .map(category => <li key={`category-${category.id}`} className='hobbies__button'>#{category.name}</li>)}
-            {selectedProfileTags.slice(0, 6)
-              .map(tag => <li key={tag.id} className='hobbies__button'>#{tag.nameTag}</li>)}
-            <li className='hobbies__button' onClick={showTags}>...</li>
-          </ul>
+        <section className="profile__hobbies hobbies">
+          <div className="hobbies__header">
+            <h2 className="hobbies__heading"><button type="button" onClick={showTags}>Увлечения</button></h2>
+            {sharedHobbyCount > 0 && (
+              <span className="hobbies__shared-count">
+                <StarSvg aria-hidden="true" />
+                {sharedHobbyCount} {sharedHobbyCount % 10 === 1 && sharedHobbyCount % 100 !== 11 ? "общее" : "общих"}
+              </span>
+            )}
+          </div>
+          <HobbyList hobbies={orderedHobbies} onMore={showTags} />
         </section>
         {userId == currentUserId &&
         <section className='profile__addpost addpost'>

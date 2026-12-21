@@ -3,26 +3,25 @@ import { Context } from "../..";
 import { ReactComponent as StarIcon } from "./img/star.svg";
 import Placeholder from "./img/placeholder.png";
 
-const MBTI_WEIGHT = 0.75;
 const LOAD_ERROR = "Не удалось загрузить совместимость.";
 
-function compareInterests({ profile, viewer, catalog }) {
-    const profileSize = new Set(profile.categoryIds).size + new Set(profile.tagIds).size;
-    const viewerCategories = new Set(viewer.categoryIds);
-    const viewerTags = new Set(viewer.tagIds);
-    const viewerSize = viewerCategories.size + viewerTags.size;
-    if (profileSize === 0 || viewerSize === 0) return null;
+function compareInterests({ profile, viewer, catalog }, choice) {
+    if (!(profile.categoryIds.length || profile.tagIds.length) ||
+        !(viewer.categoryIds.length || viewer.tagIds.length)) return null;
 
-    const sharedCategories = new Set(profile.categoryIds.filter(id => viewerCategories.has(id)));
-    const sharedTags = new Set(profile.tagIds.filter(id => viewerTags.has(id)));
-    const sharedCount = sharedCategories.size + sharedTags.size;
-    const unionSize = profileSize + viewerSize - sharedCount;
+    const sharedCategories = new Set(profile.categoryIds.filter(id => viewer.categoryIds.includes(id)));
+    const sharedTags = new Set(profile.tagIds.filter(id => viewer.tagIds.includes(id)));
     const categories = catalog.flatMap(hobby => hobby.categories ?? []);
-    const example = categories.flatMap(category => category.tags ?? [])
-        .find(tag => sharedTags.has(tag.id))?.nameTag
-        ?? categories.find(category => sharedCategories.has(category.id))?.name;
+    const examples = [
+        ...categories.filter(category => sharedCategories.has(category.id)).map(category => category.name),
+        ...categories.flatMap(category => category.tags ?? [])
+            .filter(tag => sharedTags.has(tag.id)).map(tag => tag.nameTag),
+    ].filter(Boolean);
 
-    return { percent: Math.round(sharedCount / unionSize * 100), example, sharedCount };
+    return {
+        example: examples[Math.floor(choice * examples.length)],
+        sharedCount: sharedCategories.size + sharedTags.size,
+    };
 }
 
 function CompatibilityMetric({ label, percent }) {
@@ -78,12 +77,9 @@ export default function ProfileCompatibility({ targetUserId, viewerId, targetAva
         return () => { active = false; };
     }, [store, viewerId]);
 
-    const shared = interests && compareInterests(interests);
-    const mbtiScore = result?.score;
-    const hasOverallScore = mbtiScore != null && shared != null;
-    const score = hasOverallScore
-        ? Math.round(mbtiScore * MBTI_WEIGHT + shared.percent * (1 - MBTI_WEIGHT))
-        : mbtiScore;
+    const [choice] = useState(Math.random);
+    const shared = interests && compareInterests(interests, choice);
+    const score = result?.score;
     const badge = score >= 75 ? "Высокий коннект" : score >= 50 ? "Средний коннект" : "Низкий коннект";
     const hint = shared?.example
         ? "Общая тема — «" + shared.example + "». Спросите, что собеседник посоветовал бы по этой теме."
@@ -102,17 +98,16 @@ export default function ProfileCompatibility({ targetUserId, viewerId, targetAva
                     <>
                         <p
                             className="addons__compatibility-score"
-                            title={hasOverallScore ? "75% оценки по MBTI и 25% совпадения увлечений" : "Оценка по MBTI"}
+                            title="Оценка по MBTI"
                         >{score}%</p>
-                        <p className="addons__compatibility-badge">{hasOverallScore ? badge : "По типам MBTI"}</p>
+                        <p className="addons__compatibility-badge">{badge}</p>
                     </>
                 ) : (
                     <p className="addons__compatibility-status" role="status">{result?.message ?? "Загрузка…"}</p>
                 )}
             </div>
             <div className="addons__compatibility-details">
-                <CompatibilityMetric label="Типология MBTI" percent={mbtiScore} />
-                <CompatibilityMetric label="Общие увлечения" percent={shared?.percent} />
+                <CompatibilityMetric label="Типология MBTI" percent={score} />
                 {hint && <p className="addons__compatibility-hint">{hint}</p>}
             </div>
         </section>
