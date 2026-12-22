@@ -11,11 +11,29 @@
     width: 100%;
     min-height: calc(100% - 110px);
     height: max-content;
-    background: url("./img/bgImage.png") center top;
     position: absolute;
     z-index: -2;
     top: 0;
     margin-top: 110px;
+}
+
+:root { --profile-pattern: url("./img/profile-pattern.svg"); }
+:root[data-viewer-type="ENFJ"] { --profile-pattern: url("./img/raven.svg"); }
+:root[data-viewer-type="INFP"] { --profile-pattern: url("./img/swan.svg"); }
+:root[data-viewer-type="ISFJ"] { --profile-pattern: url("./img/sheep.svg"); }
+:root[data-viewer-type="ISFP"] { --profile-pattern: url("./img/deer.svg"); }
+:root[data-viewer-type="INTJ"] { --profile-pattern: url("./img/tiger.svg"); }
+:root[data-viewer-type="ESFJ"] { --profile-pattern: url("./img/dog.svg"); }
+
+.home__bg::before,
+.test__bg::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: #443d6c;
+    mask: var(--profile-pattern) center / cover no-repeat;
 }
 
 .home__wrapper {

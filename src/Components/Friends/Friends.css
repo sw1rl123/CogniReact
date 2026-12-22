@@ -49,7 +49,7 @@
   .human__img {
     width: 66px;
     height: 66px;
-    border: solid 3px #F063A7;
+    border: solid 3px var(--col-highlight);
     border-radius: 50%;
   }
   
@@ -69,7 +69,7 @@
     font-weight: 700;
     font-size: 23px;
     text-align: center;
-    background: linear-gradient(180deg, #f063a7 0%, #cb508b 100%);
+    background: var(--mbti-pink-gradient);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;

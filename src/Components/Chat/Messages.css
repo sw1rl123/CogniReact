@@ -218,7 +218,7 @@
 }
 
 .chat__status {
-    color: var(--col-addons);
+    color: var(--mbti-highlight, var(--col-addons));
     font-size: 15px;
     font-family: Montserrat;
 }
@@ -464,7 +464,7 @@
 }
 
 .chat__status--typing {
-    color: #8065bd;
+    color: var(--mbti-highlight, #8065bd);
 }
 
 .chat-modal-backdrop {

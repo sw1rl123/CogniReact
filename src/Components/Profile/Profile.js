@@ -2,6 +2,8 @@ import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 
 import { createPortal } from 'react-dom';
 import './Profile.css';
 import ProfileCompatibility from "./ProfileCompatibility";
+import ProfileMbtiDetails from "./ProfileMbtiDetails";
+import { getMbtiGroup } from "../../services/mbti";
 import { ReactComponent as CloseSvg } from './img/close.svg';
 import { ReactComponent as StarSvg } from './img/star.svg';
 import { ReactComponent as DeleteIcon } from './img/delete_icon.svg';
@@ -121,6 +123,15 @@ function Profile() {
   const [userImage, setUserImage] = useState(null);
   const [userBannerImage, setUserBannerImage] = useState(null);
   const [userTypeMBTI, setUserTypeMBTI] = useState(null);
+  const profileGroup = getMbtiGroup(userTypeMBTI);
+
+  useLayoutEffect(() => {
+    if (!profileGroup || params.userId === localStorage.getItem('userId')) return;
+    document.body.dataset.mbtiGroup = profileGroup;
+    return () => {
+      delete document.body.dataset.mbtiGroup;
+    };
+  }, [profileGroup, params.userId]);
 
   const [isLoading, setIsLoading] = useState(true);
 
@@ -601,7 +612,7 @@ const sendMessage = async (friendId) => {
 
 
   return (
-    <div className='profile__wrapper'>
+    <div className='profile__wrapper' data-mbti-group={profileGroup}>
       {isModalShow && 
         <div className='modal--bg'>
         <form onSubmit={onSubmitPost} className='profile__modal modal'>
@@ -995,6 +1006,7 @@ const sendMessage = async (friendId) => {
             } : null}
           />
         )}
+        <ProfileMbtiDetails type={userTypeMBTI} />
       </div>
     </div>
   );

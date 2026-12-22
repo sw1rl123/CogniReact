@@ -60,6 +60,52 @@
   --press-bright-link: 0.85;  
 }
 
+[data-mbti-group="nf"] {
+    --mbti-highlight: #87d580;
+    --mbti-accent: #316e12;
+    --mbti-panel: #253f30;
+}
+
+[data-mbti-group="sp"] {
+    --mbti-highlight: #f781ab;
+    --mbti-accent: #ae345d;
+    --mbti-panel: #57283c;
+}
+
+[data-mbti-group="nt"] {
+    --mbti-highlight: #72bcff;
+    --mbti-accent: #255c9f;
+    --mbti-panel: #253c5b;
+}
+
+[data-mbti-group="sj"] {
+    --mbti-highlight: #ffa96b;
+    --mbti-accent: #a6530b;
+    --mbti-panel: #543422;
+}
+
+/* The viewer theme lives on html. A visited profile overrides it on body, including portals. */
+[data-mbti-group] {
+  --col-highlight: var(--mbti-highlight);
+  --col-text-edit: var(--mbti-highlight);
+  --col-addons: var(--mbti-accent);
+  --col-addons-dark: var(--mbti-panel);
+  --col-bg-green-button: var(--mbti-accent);
+  --col-bg-buttons: var(--mbti-panel);
+  --col-bg-profile: linear-gradient(180deg, var(--mbti-accent), var(--mbti-panel));
+  --col-bg-hobies: var(--col-bg-profile);
+  --main-blue-gradient: var(--col-bg-profile);
+  --dark-blue-gradient: var(--col-bg-profile);
+  --blue-to-pink-gradient: linear-gradient(150deg, var(--mbti-highlight), var(--mbti-accent));
+  --mbti-pink-gradient: var(--blue-to-pink-gradient);
+  --col-rights: var(--col-bg-profile);
+  accent-color: var(--mbti-highlight);
+}
+
+[data-mbti-group] :is(.settings__type-heading, .settings__password-heading, .wiki__heading, .wiki__posts--heading, .types__heading) {
+  color: var(--mbti-highlight);
+}
+
 html, body, #root {
     height: 100%;
     position: relative;

@@ -1,3 +1,21 @@
+.profile__wrapper[data-mbti-group] :is(.human__name, .human__mbti, .hobbies__heading, .addons__heading, .addpost__heading) {
+    color: var(--mbti-highlight);
+}
+
+.profile__wrapper[data-mbti-group] .human__avatar-border {
+    border-color: var(--mbti-highlight);
+}
+
+.profile__wrapper[data-mbti-group] :is(.human__button-addFriend, .addpost__button) {
+    background: var(--mbti-accent);
+    color: white;
+}
+
+.profile__wrapper[data-mbti-group] .human__button-sendMessage {
+    background: var(--mbti-panel);
+    color: var(--mbti-highlight);
+}
+
 .profile__wrapper {
     max-width: 840px;
     width: 100%;
@@ -210,7 +228,7 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    color: #b6a7ef;
+    color: var(--mbti-highlight, #b6a7ef);
     font-size: 20px;
     font-weight: 600;
 }
@@ -270,7 +288,7 @@
 }
 
 .hobbies__item--shared {
-    border-color: var(--col-addons);
+    border-color: var(--mbti-highlight, var(--col-addons));
     background: var(--col-addons-dark);
 }
 
@@ -279,7 +297,7 @@
     flex: 0 0 7px;
     height: 7px;
     border-radius: 50%;
-    background: #b6a7ef;
+    background: var(--mbti-highlight, #b6a7ef);
 }
 
 .hobbies__more {
@@ -462,7 +480,7 @@
     gap: 10px;
     padding: 16px;
     color: #fff;
-    background: linear-gradient(155deg, #8173ae, #65538f);
+    background: linear-gradient(155deg, var(--mbti-accent, #8173ae), var(--mbti-panel, #65538f));
     text-align: center;
 }
 
@@ -714,8 +732,8 @@
 
 .modal__photos:hover,
 .modal__photos:focus-within {
-    border-color: #988BCD;
-    color: #988BCD;
+    border-color: var(--col-text-edit);
+    color: var(--col-text-edit);
 }
 
 .modal__photo {
@@ -830,7 +848,7 @@
     border: 2px solid var(--col-addons-dark);
     border-bottom: 0;
     border-radius: 16px 16px 0 0;
-    color: var(--col-addons);
+    color: var(--mbti-highlight, var(--col-addons));
     background: var(--col-addons-dark);
     cursor: pointer;
     transition: transform 0.2s, background-color 0.2s;
@@ -842,7 +860,7 @@
 }
 
 .tags__bookmark-button--active {
-    border-color: var(--col-addons);
+    border-color: var(--mbti-highlight, var(--col-addons));
     background: var(--col-bg-sections);
     transform: translateY(-7px);
 }
@@ -1021,13 +1039,13 @@
     content: "";
     width: 16px;
     height: 3px;
-    background: linear-gradient(90deg, #727bc1, #8f69c4);
+    background: var(--blue-to-pink-gradient);
 }
 
 .categories__heading {
     font-size: 19px;
     font-weight: 600;
-    color: var(--col-addons);
+    color: var(--mbti-highlight, var(--col-addons));
     margin-bottom: 10px;
 }
 
@@ -1104,7 +1122,7 @@
     z-index: 1;
     margin: 0 0 8px;
     padding: 4px 0;
-    color: var(--col-addons);
+    color: var(--mbti-highlight, var(--col-addons));
     background: var(--col-bg-sections);
     font-size: 19px;
     font-weight: 600;
@@ -1144,7 +1162,7 @@
 
 .tags__pill--selected {
     color: #a29bb8;
-    background: #51456f;
+    background: var(--mbti-panel, #51456f);
 }
 
 .tags__pill--matched {
@@ -1173,7 +1191,7 @@
     min-height: 13px;
     padding: 0 3px;
     border: 0;
-    color: var(--col-addons);
+    color: var(--mbti-highlight, var(--col-addons));
     background: transparent;
     font: 10px Montserrat, sans-serif;
     line-height: 1;
@@ -1207,7 +1225,7 @@
 }
 
 .tags__choice input {
-    accent-color: var(--col-addons);
+    accent-color: var(--mbti-highlight, var(--col-addons));
 }
 
 .tags__category-tabs {

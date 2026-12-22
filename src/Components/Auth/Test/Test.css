@@ -5,7 +5,7 @@
 .test *, .test *::before, .test *::after { box-sizing: border-box; }
 .test__bg {
     width: 100%; min-height: calc(100vh - 90px); height: max-content;
-    background: url("./img/bgImage.png") center top / auto repeat;
+    isolation: isolate;
     padding: 28px 24px 56px; display: flex; flex-direction: column; align-items: center; gap: 18px;
 }
 .sakinorva-intro { width: min(100%, 760px); text-align: center; margin: 0 auto 8px; }

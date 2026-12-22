@@ -251,7 +251,7 @@
 }
 
 .settings__type-button {
-    background: var(--col-text-edit);
+    background: var(--mbti-accent, var(--col-text-edit));
     color: var(--col-text-main);
     font-size: 19px;
     font-family: Montserrat;
@@ -296,7 +296,7 @@
 
 
 .settings__save-button {
-    background: var(--col-text-edit);
+    background: var(--mbti-accent, var(--col-text-edit));
     color: var(--col-text-main);
     font-size: 19px;
     font-family: Montserrat;

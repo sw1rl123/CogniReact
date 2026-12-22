@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Context } from '../../..';
 import './Header.css';
 import Placeholder from './img/placeholder.png';
+import { getMbtiGroup } from '../../../services/mbti';
 
 function Header() {
 
@@ -66,28 +67,37 @@ function Header() {
       return;
     }
 
-    const fetchUserImage = async () => {
+    let cancelled = false;
+    const fetchViewer = async () => {
       try {
         const userInfo = await store.userInfo(userId);
+        if (cancelled) return;
+        const group = getMbtiGroup(userInfo.typeMbti);
+        if (group) document.documentElement.dataset.mbtiGroup = group;
         setUserImage(userInfo.activeAvatar);
+        document.documentElement.dataset.viewerType = String(userInfo.typeMbti).trim().toUpperCase();
       } catch (error) {
           console.error("Failed to fetch user data:", error);
       }
     };
 
-    fetchUserImage();
-      
-    }, [])
+    fetchViewer();
+    return () => {
+      cancelled = true;
+      delete document.documentElement.dataset.mbtiGroup;
+      delete document.documentElement.dataset.viewerType;
+    };
+  }, [store]);
 
   return (
     <header className='header'>
       <div className='header__wrapper'>
         <nav className='header__nav'>
           <div className='header__logo-wrapper'>
-            <LogoSvg className='header__logo'></LogoSvg>
+            <LogoSvg className='header__logo' aria-hidden="true" />
             <div className='header__links'>
-              <p className='header__title'>COGNI</p>
-              <Link to="/about" className='header__about'>О сервисе</Link>
+              <p className="header__title">COGNI</p>
+              <Link to="/about" className="header__about" aria-label="Найди своих людей — о сервисе">Найди своих людей</Link>
             </div>
           </div>
           <input onClick={(e) => toFriends(e.target.value)} onChange={(e) => search(e.target.value)} className='header__search' placeholder='Найти друга'></input>

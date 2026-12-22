@@ -1,57 +1,50 @@
 .navigation {
     display: flex;
-    justify-content: space-between;
     flex-direction: column;
-    max-height: 230px;
-}
-
-.navigation__link {
-    font-size: 19px;
-    font-family: Montserrat;
-    font-weight: 600;
-    color: var(--col-text-main);
-    background: var(--col-bg-sections);
-    border: 1px solid var(--col-bg-sections);
-    width: 180px;
-    padding: 15px 15px;
-    border-radius: 15px;
-    margin-bottom: 10px;
-    text-align: center;
+    align-self: flex-start;
+    flex: 0 0 180px;
+    gap: 9px;
     margin-right: 40px;
-    cursor: pointer;
+    padding: 9px;
+    border-radius: 12px;
+    background: rgba(25, 24, 35, .63);
 }
 
-.navigation__link:hover {
-    border: 1px solid var(--col-text-main);
-    background: var(--col-bg-sections-hover);
-}
-
-.navigation__link--active {
-    border: 1px solid var(--col-text-edit);
-    color: var(--col-text-edit);
-    background: var(--col-bg-buttons);
-}
-
-.navigation__link--active:hover {
-    border: 1px solid var(--col-text-edit);
-    color: var(--col-text-edit);
-    background: var(--col-bg-buttons);
-}
-
-/* ===== Состояния (hover / active) ===== */
 .navigation__link {
-  transition: transform 0.1s ease, filter 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 39px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--col-bg-sections);
+    color: var(--col-text-main);
+    font: 700 15px/1.2 Montserrat, Arial, sans-serif;
+    white-space: nowrap;
+    transition: background-color .15s, color .15s;
 }
 
-/* :not(...) чтобы не ломать вид кнопки текущей страницы */
-.navigation__link:not(.navigation__link--active):hover {
-  background: var(--col-bg-sections);
-  border: 1px solid var(--block-gray-dark);
-  transform: scale(0.97);
+.navigation__icon {
+    flex: 0 0 23px;
+    height: 23px;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
 }
 
-.navigation__link:active {
-  background: var(--col-bg-sections-hover);
-  filter: brightness(var(--press-bright));
-  transform: scale(0.97);
+.navigation__link[aria-current="page"] {
+    color: var(--col-text-edit);
+    background: var(--col-bg-buttons);
+}
+
+.navigation__link[href]:hover,
+.navigation__link[href]:focus-visible {
+    background: var(--col-bg-sections-hover);
+    color: white;
+}
+
+.navigation__link:disabled {
+    cursor: default;
+    opacity: .7;
 }

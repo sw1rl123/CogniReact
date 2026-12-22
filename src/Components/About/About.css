@@ -99,7 +99,7 @@
 .about__COGNI p:nth-last-child(1) a {
     border-radius: 20px;
     padding: 5px 20px;
-    background: #FF7FBC;
+    background: var(--mbti-highlight, #FF7FBC);
     color: white;
     text-decoration: none;
     white-space: nowrap;
@@ -110,7 +110,7 @@
     display: block;
     font-size: 23px;
     font-weight: 600;
-    color: #81F0A1;
+    color: var(--mbti-highlight, #81F0A1);
     margin-bottom: 8px;
 }
 
@@ -165,7 +165,7 @@
     border: 1px solid transparent;
     background:
         linear-gradient(#000, #000) padding-box,
-        linear-gradient(180deg, #8A4FFF 0%, #FF7FBC 100%) border-box;
+        linear-gradient(180deg, var(--mbti-accent, #8A4FFF) 0%, var(--mbti-highlight, #FF7FBC) 100%) border-box;
     color: white;
     font-family: Montserrat;
     font-weight: 600;
@@ -215,7 +215,7 @@
 
 .team__title {
     font-family: Play;
-    color: #81F0A1;
+    color: var(--mbti-highlight, #81F0A1);
     font-size: clamp(16px, 5.5cqi, 48px);
     font-weight: 600;
     margin: 0;
@@ -234,7 +234,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: thin;
-    scrollbar-color: #81F0A1 #16171B;
+    scrollbar-color: var(--mbti-highlight, #81F0A1) #16171B;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
 }
@@ -247,11 +247,11 @@
     border-radius: 3px;
 }
 .team__list::-webkit-scrollbar-thumb {
-    background: #81F0A1;
+    background: var(--mbti-highlight, #81F0A1);
     border-radius: 3px;
 }
 .team__list::-webkit-scrollbar-thumb:hover {
-    background: #FF7FBC;
+    background: var(--mbti-highlight, #FF7FBC);
 }
 
 .team__item {
@@ -288,7 +288,7 @@
     position: relative;
     background:
         linear-gradient(#000, #000) padding-box,
-        linear-gradient(180deg, #8A4FFF 0%, #FF7FBC 100%) border-box;
+        linear-gradient(180deg, var(--mbti-accent, #8A4FFF) 0%, var(--mbti-highlight, #FF7FBC) 100%) border-box;
     border: 1px solid transparent;
     border-radius: 14px;
     min-height: 50px;

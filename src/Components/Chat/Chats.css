@@ -26,11 +26,11 @@
 }
   
 button:hover, input:hover {
-    border-color: #646cff;
+    border-color: var(--mbti-accent, #646cff);
 }
 
 button:active {
-    background-color: #646cff;
+    background-color: var(--mbti-accent, #646cff);
     transform: scale(0.95);
 } */
 /* 
@@ -71,7 +71,7 @@ button:active {
     min-width: 56px;
     max-height: 56px;
     margin: 0 -4px 0 -4px;
-    background-color: #3c366a;
+    background-color: var(--mbti-panel, #3c366a);
     padding: 4px;
     border-bottom-right-radius: 7px;
     border-bottom-left-radius: 7px;
@@ -98,7 +98,7 @@ button:active {
     max-width: 48px;
     max-height: 48px;
     color: #ffffff;
-    background-color: #575b9e;
+    background-color: var(--mbti-accent, #575b9e);
     line-height: 36px;
     border-radius: 5px;
     font-weight: 500;
@@ -131,15 +131,15 @@ button:active {
 .edit_input:focus {
     border: none;
     outline-offset: -1px;
-    outline: #7a80fc 2px solid;
+    outline: var(--mbti-accent, #7a80fc) 2px solid;
 }
 
 .edit_button {
-    background-color: #7a80fc;
+    background-color: var(--mbti-accent, #7a80fc);
 }
 
 .edit_button:active {
-    background-color: #8d92ff;
+    background-color: var(--mbti-highlight, #8d92ff);
 }
 .edit_delete_button {
     background-color: #fc7a7a;
@@ -148,10 +148,10 @@ button:active {
     background-color: #ff8d8d;
 }
 .edit_cancel_button {
-    background-color: #7a80fc;
+    background-color: var(--mbti-accent, #7a80fc);
 }
 .edit_cancel_button:active  {
-    background-color: #8d92ff;
+    background-color: var(--mbti-highlight, #8d92ff);
 }
 
 .video, .image {
@@ -245,11 +245,11 @@ button:active {
 }
   
 button:hover, input:hover {
-    border-color: #646cff;
+    border-color: var(--mbti-accent, #646cff);
 }
 
 button:active {
-    background-color: #646cff;
+    background-color: var(--mbti-accent, #646cff);
     transform: scale(0.95);
 } */
 
@@ -290,7 +290,7 @@ button:active {
     min-width: 56px;
     max-height: 56px;
     margin: 0 -4px 0 -4px;
-    background-color: #3c366a;
+    background-color: var(--mbti-panel, #3c366a);
     padding: 4px;
     border-bottom-right-radius: 7px;
     border-bottom-left-radius: 7px;
@@ -317,7 +317,7 @@ button:active {
     max-width: 48px;
     max-height: 48px;
     color: #ffffff;
-    background-color: #575b9e;
+    background-color: var(--mbti-accent, #575b9e);
     line-height: 36px;
     border-radius: 5px;
     font-weight: 500;
@@ -350,15 +350,15 @@ button:active {
 .edit_input:focus {
     border: none;
     outline-offset: -1px;
-    outline: #7a80fc 2px solid;
+    outline: var(--mbti-accent, #7a80fc) 2px solid;
 }
 
 .edit_button {
-    background-color: #7a80fc;
+    background-color: var(--mbti-accent, #7a80fc);
 }
 
 .edit_button:active {
-    background-color: #8d92ff;
+    background-color: var(--mbti-highlight, #8d92ff);
 }
 .edit_delete_button {
     background-color: #fc7a7a;
@@ -367,10 +367,10 @@ button:active {
     background-color: #ff8d8d;
 }
 .edit_cancel_button {
-    background-color: #7a80fc;
+    background-color: var(--mbti-accent, #7a80fc);
 }
 .edit_cancel_button:active  {
-    background-color: #8d92ff;
+    background-color: var(--mbti-highlight, #8d92ff);
 }
 
 .video, .image {
