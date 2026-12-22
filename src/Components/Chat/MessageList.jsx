@@ -5,6 +5,7 @@ import MessageItem from './MessageItem';
 import { COGNI_API_URL, showToast } from '../../services/globals';
 
 import { ReactComponent as SubmitIcon } from './img/submit.svg';
+import { ReactComponent as ClipIcon } from './img/clip.svg';
 import { ReactComponent as ArrowIcon } from './img/arrow.svg';
 import Placeholder from "./img/placeholder.png";
 import { Context } from "../..";
@@ -285,8 +286,10 @@ export default function MessageList({chatId, getUsername, chatObject, userId, on
                 <button type="submit" style={{background: "none", border: "none", padding: 0, cursor: "pointer", display: "flex", alignItems: "center"}} aria-label="Отправить сообщение">
                     <SubmitIcon style={{width: "32px", height: "32px"}}/>
                 </button>
-                <SubmitIcon onClick={(e) => {document.getElementById("media-input").click()}} style={{width: "32px", height: "32px", rotate: "45deg", cursor: "pointer"}}/>
-                {/* <SubmitIcon onClick={(e) => {document.getElementById("files-input").click()}} style={{width: "32px", height: "32px"}}/> */}
+                <button type="button" className="chat__attach" aria-label="Прикрепить файлы"
+                        onClick={() => document.getElementById("media-input").click()}>
+                    <ClipIcon width="26" height="26" aria-hidden="true" />
+                </button>
             </form>
             <input type="file" id="files-input" multiple style={{display: "none"}} onChange={(e) => sendFiles(e, false)}/>
             <input type="file" id="media-input" multiple style={{display: "none"}} onChange={(e) => sendFiles(e, true)}/>

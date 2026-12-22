@@ -418,11 +418,24 @@
     color: var(--col-highlight);
 }
 
+.chat__attach {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
 .chat__write {
     position: absolute;
     bottom: 0;
     height: 60px;
+    padding-bottom: 10px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 10px;
 }
