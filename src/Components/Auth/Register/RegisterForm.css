@@ -18,7 +18,6 @@
     width: 100%;
     min-height: calc(100% - 110px);
     height: 100%;
-    background: url("../../../assets/images/bgImage2.png") center top;
     position: absolute;
     z-index: 0;
     top: 0;
@@ -39,14 +38,10 @@
     color: white;
     font-family: Montserrat;
     font-size: 17px;
-    margin-bottom: 60px;
+    margin-bottom: 0;
     position: relative;
     line-height: 120%;
 }
-
-/* .login__maskot-image {
-    
-} */
 
 /* .login__maskot-text::before {
     content: "";
@@ -65,7 +60,7 @@
     bottom: -20px;
     width: 20px;
     height: 20px;
-    left: 140px;
+    left: calc(50% - 10px);
     border-left: 10px solid transparent;
     border-right: 10px solid transparent;
     border-top: 20px solid rgb(25, 24, 34, 0.5);
@@ -190,10 +185,6 @@
 }
 
 .info__logoText {
-    font-family: Catamaran;
-    color: white;
-    font-size: 23px;
-    font-weight: 600;
     margin-bottom: 10px;
 }
 

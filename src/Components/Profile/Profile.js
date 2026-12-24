@@ -10,7 +10,7 @@ import { ReactComponent as DeleteIcon } from './img/delete_icon.svg';
 import { ReactComponent as DotsIcon } from './img/menu_dots.svg';
 import { Context } from '../..';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import Placeholder from './img/placeholder.png';
+import Avatar from '../Avatar';
 import bannerPlaceholder from '../Settings/img/banner-placeholder.png';
 
 function GetPostTimeStrSincePublication(timeStr) {
@@ -333,8 +333,17 @@ function Profile() {
       const userId = params.userId; 
 
       try {
-        const friends = await store.getFriends(userId);
-        setUserFriends(friends ?? []);
+        const friends = (await store.getFriends(userId) ?? []).slice(0, 6);
+        setUserFriends(friends);
+        const missingTypes = friends.filter(friend => !friend.url && !friend.typeMbti);
+        if (missingTypes.length) {
+          const users = await store.getAllUsersChats(missingTypes.map(friend => friend.id));
+          const types = new Map((users ?? []).map(user => [String(user.id), user.typeMbti]));
+          setUserFriends(friends.map(friend => ({
+            ...friend,
+            typeMbti: friend.typeMbti || types.get(String(friend.id)),
+          })));
+        }
       } catch (error) {
           console.error("Failed to fetch user data:", error);
       } finally {
@@ -623,7 +632,7 @@ const sendMessage = async (friendId) => {
             <button onClick={hideModel} type="button" className='modal__button--close'><CloseSvg className='modal__icon'/></button>
           </div>
           <div className='modal__body'>
-            <img className='modal__avatar' src={userImage ? userImage : Placeholder}/>
+            <Avatar className='modal__avatar' src={userImage} type={userTypeMBTI}/>
             <textarea onChange={(e) => setNewPost(e.target.value)} className='modal__input' placeholder='Расскажите нам!'/>
           </div>
           <div className='modal__photos'>
@@ -892,7 +901,7 @@ const sendMessage = async (friendId) => {
         </section>
         <section className="profile__human human">
           <div className="human__left">
-            <span className="human__avatar-border"><img src={userImage ? userImage : Placeholder} alt=" " className="human__avatar"/>{/*<span className="human__status"></span>*/}</span>
+            <span className="human__avatar-border"><Avatar src={userImage} type={userTypeMBTI} alt=" " className="human__avatar"/>{/*<span className="human__status"></span>*/}</span>
             <span className="human__mbti">{userTypeMBTI}</span>
           </div>
           <div className="human__right">
@@ -924,7 +933,7 @@ const sendMessage = async (friendId) => {
             {userPosts.slice(0).reverse().map(post =>
               <li key={post.id} className='posts__item'>
                 <div className='posts__author'>
-                <img src={userImage ? userImage : Placeholder} alt=" " className='posts__avatar'></img>
+                <Avatar src={userImage} type={userTypeMBTI} alt=" " className='posts__avatar' />
                   <div className='posts__info'>
                     <p className='posts__name'>{userName + " " + userSurname}</p>
                     <span className='posts__time'>{GetPostTimeStrSincePublication(post.createDate)}</span>
@@ -988,9 +997,9 @@ const sendMessage = async (friendId) => {
         <section className='addons__friends'>
             <Link to={"/profile/" + userId + "/friends"} className='addons__heading'>Друзья {userFriendsAmount}</Link>
             <ul className='addons__list'>
-            {userFriends.slice(0, 6).map(friend =>
+            {userFriends.map(friend =>
               <li key={friend.id} className='addons__item' onClick={(e) => toProfile(friend.id)}>
-                <img className='addons__image' src={friend.url ? friend.url : Placeholder} alt=" "></img>
+                <Avatar className='addons__image' src={friend.url} type={friend.typeMbti} alt=" " />
               </li>
             )}
             </ul>
@@ -1000,6 +1009,7 @@ const sendMessage = async (friendId) => {
             key={params.userId}
             targetUserId={params.userId}
             viewerId={currentUserId}
+            targetType={userTypeMBTI}
             targetAvatar={String(userId) === String(params.userId) ? userImage : null}
             interests={comparisonProfileId === params.userId ? {
               profile: tagSelection, viewer: viewerTagSelection, catalog: tagCatalog

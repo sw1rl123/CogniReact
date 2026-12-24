@@ -3,7 +3,7 @@ import { ReactComponent as LogoSvg } from './img/logo.svg';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Context } from '../../..';
 import './Header.css';
-import Placeholder from './img/placeholder.png';
+import Avatar from '../../Avatar';
 import { getMbtiGroup } from '../../../services/mbti';
 
 function Header() {
@@ -12,7 +12,7 @@ function Header() {
 
   const location = useLocation();
 
-  const [userImage, setUserImage] = useState(null);
+  const [viewer, setViewer] = useState(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const navigate = useNavigate();
@@ -74,7 +74,7 @@ function Header() {
         if (cancelled) return;
         const group = getMbtiGroup(userInfo.typeMbti);
         if (group) document.documentElement.dataset.mbtiGroup = group;
-        setUserImage(userInfo.activeAvatar);
+        setViewer(userInfo);
         document.documentElement.dataset.viewerType = String(userInfo.typeMbti).trim().toUpperCase();
       } catch (error) {
           console.error("Failed to fetch user data:", error);
@@ -103,7 +103,7 @@ function Header() {
           <input onClick={(e) => toFriends(e.target.value)} onChange={(e) => search(e.target.value)} className='header__search' placeholder='Найти друга'></input>
           <button type="button" onClick={logout} disabled={isLoggingOut} className="header__logout">
             <div className="logout__button">
-              <img src={userImage ? userImage : Placeholder} alt=" " className="logout__avatar"/>
+              <Avatar src={viewer?.activeAvatar} type={viewer?.typeMbti} alt=" " className="logout__avatar"/>
               <span className="logout__text">{isLoggingOut ? "выходим…" : "выйти"}</span>
             </div>
           </button>

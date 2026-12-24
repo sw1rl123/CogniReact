@@ -96,7 +96,19 @@
 .result-test__mbti h1 { font-weight: 800; font-size: clamp(38px, 5vw, 54px); letter-spacing: .12em; text-align: center; color: var(--col-text-main); position: relative; z-index: 1; margin: 0; padding: 0; }
 .result-test__mbti svg { position: absolute; z-index: 0; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 100%; height: auto; }
 .result-test__about { margin-left: auto; text-align: right; max-width: 400px; padding: 10px 8px; }
-.result-test__about svg { max-width: 120px; height: auto; margin-bottom: 12px; }
+.result-test__mbti svg { color: var(--col-highlight); }
+.test[data-mbti-group] .result-test__button {
+    background: var(--mbti-accent);
+    color: white;
+}
+.result-test__icon {
+    display: inline-block;
+    width: 120px;
+    height: 80px;
+    margin-bottom: 12px;
+    background: var(--col-highlight);
+    mask: center / contain no-repeat;
+}
 .result-test__about p { font-size: 15px; line-height: 1.65; color: var(--col-text-main); margin: 0 0 12px; }
 .sakinorva-result h2 { font-size: 17px; margin: 22px 0 12px; }
 .sakinorva-top3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }

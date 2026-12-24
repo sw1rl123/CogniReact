@@ -1,10 +1,10 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ReactComponent as LogoSvg } from './img/logo.svg';
+import { ReactComponent as LogoSvg } from '../../Layouts/Header/img/logo.svg';
 import './LoginForm.css';
 import { Context } from '../../..';
 import { observer } from 'mobx-react-lite';
-import maskot from "../../../assets/images/maskot-hi.png"
+import maskot from "../../../assets/images/mascot-winter.png"
 import { ReactComponent as EyeIcon } from '../../../assets/images/visibility.svg';
 import { ReactComponent as EyeOffIcon } from '../../../assets/images/visibility-off.svg';
 

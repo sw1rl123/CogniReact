@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import './Messages.css';
 import avatar from './img/maria1.jpeg';
-import Placeholder from './img/placeholder.png';
+
 import { useLocation, useNavigate } from "react-router-dom";
 import { ReactComponent as SubmitIcon } from './img/submit.svg';
 import { ReactComponent as ArrowIcon } from './img/arrow.svg';
@@ -38,7 +38,7 @@ function Messages() {
             <section className="messages__chats">
                 <ul className="messages__list">
                     <li className="messages__item message" onClick={(e) => toChat()}>
-                        <img className="message__img" src={avatar ? avatar : Placeholder}></img>
+                        <img className="message__img" src={avatar}></img>
                         <div className="message__info">
                             <div className="message__header">
                                 <h3 className="message__title">Мария Степанчук</h3>
@@ -55,7 +55,7 @@ function Messages() {
             <section className="messages__chats">
                 <div className="chat__header">
                     <ArrowIcon className="chat__icon" onClick={(e) => exitChat()}/>
-                    <img className="chat__img" src={avatar ? avatar : Placeholder}></img>
+                    <img className="chat__img" src={avatar}></img>
                     <div className="chat__info">
                         <h2 className="chat__name">Мария Степанчук</h2>
                         <span className="chat__status">не в сети</span>

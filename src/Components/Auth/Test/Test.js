@@ -5,7 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import { Context } from '../../..';
 import Header from '../../Layouts/Header/Header';
 import { ReactComponent as Arrow } from './img/Arrow.svg';
-import { ReactComponent as Humster } from './img/humster.svg';
+import { getMbtiIcon } from '../../Profile/mbtiIcons';
+import { getMbtiGroup } from '../../../services/mbti';
 import { ReactComponent as Ellipse } from './img/ellipse.svg';
 import { COGNI_API_URL } from '../../../services/globals';
 
@@ -142,8 +143,9 @@ function Test() {
         }
     };
 
+    const resultIcon = getMbtiIcon(result?.result);
     return (
-        <div className="test" id="test">
+        <div className="test" id="test" data-mbti-group={getMbtiGroup(result?.result)}>
             <Header />
             <div className="test__bg">
                 {loading && <p className="sakinorva-status">Загружаем вопросы…</p>}
@@ -199,7 +201,8 @@ function Test() {
                     <div className="result-test__flex">
                         <div className="result-test__mbti"><h1>{result.result}</h1><Ellipse /></div>
                         <div className="result-test__about">
-                            <Humster />
+                            {resultIcon && <span className="result-test__icon" aria-hidden="true"
+                                style={{ maskImage: `url("${resultIcon}")` }} />}
                             <p>Предполагаемый тип личности по ответам на вопросы. Это ориентировочная модель самооценки, а не психологический диагноз.</p>
                         </div>
                     </div>

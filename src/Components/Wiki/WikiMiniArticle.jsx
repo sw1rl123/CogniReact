@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
-import Placeholder from '../Profile/img/placeholder.png';
+import Avatar from '../Avatar';
 import { Context } from '../..';
 import ArticleCover from './ArticleCover';
 
@@ -41,7 +41,7 @@ function WikiMiniArticle({article, hidden}) {
     <li onClick={() => toArticle(article.idArticle)} className="wiki__item article" hidden={hidden}>
         <span className="article__banner"><ArticleCover src={article.articlePreview} className="article__img" /></span>
         <div className="article__author author">
-            <img src={user?.activeAvatar || article.userProfilePicture || Placeholder} className="author__avatar" alt=""></img>
+            <Avatar src={user?.activeAvatar || article.userProfilePicture} type={user?.typeMbti || article.userMbti} className="author__avatar" alt="" />
             <span className="author__info">
                 <p className="author__name">{user?.name || article.userName}</p>
                 <span className="author__readers">{article.readsNumber || 0} прочтений | {article.timeSincePublication}</span>

@@ -11,7 +11,6 @@
     width: 100%;
     min-height: calc(100% - 110px);
     height: max-content;
-    background: url("../../assets/images/bgImage.png") center top;
     position: absolute;
     z-index: -2;
     top: 0;
@@ -33,6 +32,13 @@
 
 .notfound__wrapper {
     width: 350px;
+}
+
+.notfound__image {
+    width: 300px;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
 }
 
 .notfound__error {

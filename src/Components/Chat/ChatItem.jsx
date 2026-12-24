@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import Placeholder from './img/placeholder.png';
+import Avatar from '../Avatar';
 import { Context } from "../..";
 
 export default function ChatItem({
@@ -66,7 +66,7 @@ export default function ChatItem({
 
     return (
         <li className="messages__item message" onClick={(e) => onClick(chat.id)}>
-            <img className="message__img" src={userImage ? userImage : Placeholder}></img>
+            <Avatar className="message__img" src={userImage} type={userMbti} />
             <div className="message__info">
                 <div className="message__header">
                     <h3 className="message__title">

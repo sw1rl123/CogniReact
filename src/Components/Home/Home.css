@@ -25,6 +25,8 @@
 :root[data-viewer-type="INTJ"] { --profile-pattern: url("./img/tiger.svg"); }
 :root[data-viewer-type="ESFJ"] { --profile-pattern: url("./img/dog.svg"); }
 
+.notfound__bg::before,
+.login__bg::before,
 .home__bg::before,
 .test__bg::before {
     content: "";
@@ -32,8 +34,19 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
+    opacity: 0.5;
+}
+
+.home__bg::before,
+:root[data-mbti-group] .test__bg::before {
     background: #443d6c;
     mask: var(--profile-pattern) center / cover no-repeat;
+}
+
+.notfound__bg::before,
+.login__bg::before,
+:root:not([data-mbti-group]) .test__bg::before {
+    background: url("../../assets/images/snowfall.svg") center / cover no-repeat;
 }
 
 .home__wrapper {

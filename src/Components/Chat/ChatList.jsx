@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import ChatItem from './ChatItem';
-import Placeholder from './img/placeholder.png';
+import Avatar from '../Avatar';
 import { Context } from "../..";
 
 
@@ -212,9 +212,9 @@ export default function ChatList({chats, getUsername, userId, shown, onClick, on
                                                     }
                                                 }}
                                             >
-                                                <img
+                                                <Avatar
                                                     className="chat-modal__avatar"
-                                                    src={u.activeAvatar || Placeholder}
+                                                    src={u.activeAvatar} type={u.typeMbti}
                                                     alt=""
                                                 />
                                                 <span className="chat-modal__user-info">

@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { Context } from "../..";
 import { ReactComponent as StarIcon } from "./img/star.svg";
-import Placeholder from "./img/placeholder.png";
+import Avatar from '../Avatar';
 
 const LOAD_ERROR = "Не удалось загрузить совместимость.";
 
@@ -36,10 +36,10 @@ function CompatibilityMetric({ label, percent }) {
     );
 }
 
-export default function ProfileCompatibility({ targetUserId, viewerId, targetAvatar, interests }) {
+export default function ProfileCompatibility({ targetUserId, viewerId, targetAvatar, targetType, interests }) {
     const { store } = useContext(Context);
     const [result, setResult] = useState(null);
-    const [viewerAvatar, setViewerAvatar] = useState(null);
+    const [viewer, setViewer] = useState(null);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -69,10 +69,10 @@ export default function ProfileCompatibility({ targetUserId, viewerId, targetAva
         let active = true;
         store.userInfo(viewerId)
             .then(user => {
-                if (active) setViewerAvatar(user?.activeAvatar ?? null);
+                if (active) setViewer(user);
             })
             .catch(() => {
-                if (active) setViewerAvatar(null);
+                if (active) setViewer(null);
             });
         return () => { active = false; };
     }, [store, viewerId]);
@@ -90,9 +90,9 @@ export default function ProfileCompatibility({ targetUserId, viewerId, targetAva
             <div className="addons__compatibility-summary">
                 <h2>Совместимость</h2>
                 <div className="addons__compatibility-people">
-                    <img className="addons__compatibility-avatar" src={viewerAvatar || Placeholder} alt="Ваш аватар" />
+                    <Avatar className="addons__compatibility-avatar" src={viewer?.activeAvatar} type={viewer?.typeMbti} alt="Ваш аватар" />
                     <span className="addons__compatibility-connection" aria-hidden="true"><StarIcon /></span>
-                    <img className="addons__compatibility-avatar" src={targetAvatar || Placeholder} alt="Аватар собеседника" />
+                    <Avatar className="addons__compatibility-avatar" src={targetAvatar} type={targetType} alt="Аватар собеседника" />
                 </div>
                 {score != null ? (
                     <>

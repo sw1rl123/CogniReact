@@ -123,7 +123,6 @@
     display: block;
     width: 100px;
     height: 100px;
-    background: url("./img/placeholder.png") center / cover;
     border-radius: 100%;
 }
 
@@ -620,7 +619,6 @@
 }
 
 .addons__image {
-    background: url("./img/placeholder.png") center / cover;
     display: block;
     width: 100%;
     height: 100%;
@@ -839,10 +837,19 @@
     list-style: none;
 }
 
-.tags__bookmark-button {
-    display: grid;
+.tags__bookmark {
+    position: relative;
     width: 58px;
     height: 58px;
+}
+
+.tags__bookmark-button {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    transform-origin: bottom;
     place-items: center;
     padding: 9px;
     border: 2px solid var(--col-addons-dark);
@@ -851,7 +858,7 @@
     color: var(--mbti-highlight, var(--col-addons));
     background: var(--col-addons-dark);
     cursor: pointer;
-    transition: transform 0.2s, background-color 0.2s;
+    transition: height 0.2s, background-color 0.2s, filter 0.2s, transform 0.1s;
 }
 
 .tags__bookmark-button svg {
@@ -862,7 +869,7 @@
 .tags__bookmark-button--active {
     border-color: var(--mbti-highlight, var(--col-addons));
     background: var(--col-bg-sections);
-    transform: translateY(-7px);
+    height: calc(100% + 7px);
 }
 
 .tags__bookmark-button--active svg path {
@@ -1284,9 +1291,12 @@
         padding-inline: 10px;
     }
 
-    .tags__bookmark-button {
+    .tags__bookmark {
         width: 48px;
         height: 48px;
+    }
+
+    .tags__bookmark-button {
         padding: 7px;
     }
 
@@ -1307,7 +1317,6 @@
 .modal__button--close,
 .tags__button,
 .tags__pill,
-.tags__bookmark-button,
 .hobbies__more {
   cursor: pointer;
   transition: filter 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;

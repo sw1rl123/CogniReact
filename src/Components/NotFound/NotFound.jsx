@@ -1,6 +1,6 @@
 import React from 'react'
 import "./NotFound.css"
-import maskot from "../../assets/images/maskot-sad.png"
+import maskot from "../../assets/images/mascot-winter.png"
 import { Link } from 'react-router-dom'
 
 function NotFound() {

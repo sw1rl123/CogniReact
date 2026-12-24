@@ -1,0 +1,20 @@
+.avatar-placeholder[class] {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    vertical-align: middle;
+    background: var(--mbti-panel, #443d6c);
+}
+
+.avatar-placeholder::before {
+    content: "";
+    width: 70%;
+    height: 70%;
+    background: var(--mbti-highlight, #ccc2e6);
+    mask: var(--avatar-icon) center / contain no-repeat;
+}
+
+.avatar-placeholder:not([data-mbti-group]) {
+    --mbti-panel: #443d6c;
+    --mbti-highlight: #ccc2e6;
+}

@@ -7,7 +7,7 @@ import { COGNI_API_URL, showToast } from '../../services/globals';
 import { ReactComponent as SubmitIcon } from './img/submit.svg';
 import { ReactComponent as ClipIcon } from './img/clip.svg';
 import { ReactComponent as ArrowIcon } from './img/arrow.svg';
-import Placeholder from "./img/placeholder.png";
+import Avatar from '../Avatar';
 import { Context } from "../..";
 import { useNavigate } from 'react-router-dom';
 import { HubConnectionState } from "@microsoft/signalr";
@@ -257,7 +257,7 @@ export default function MessageList({chatId, getUsername, chatObject, userId, on
         <section className="messages__chat" id="messages">
             <div className="chat__header">
                 <ArrowIcon className="chat__icon" onClick={(e) => onClose()}/>
-                     <img onClick={(e) => dmUser && toProfile(dmUser)} className="chat__img" src={dmUser && usersAvatars.get(dmUser.toString()) ? usersAvatars.get(dmUser.toString()) : Placeholder} style={{cursor: dmUser ? "pointer" : "default"}}></img>
+                     <Avatar onClick={(e) => dmUser && toProfile(dmUser)} className="chat__img" src={dmUser && usersAvatars.get(dmUser.toString())} type={dmUser && usersMBTI.get(dmUser.toString())} style={{cursor: dmUser ? "pointer" : "default"}} />
                      <div className="chat__info">
                         <h2 className="chat__name">{chatName}</h2>
                         <span className={`chat__status ${dmUser ? (isTyping ? "chat__status--typing" : isOnline ? "chat__status--online" : "") : ""}`}>

@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import './Friends.css';
 import { Context } from '../..';
 import { Link, useNavigate, useParams, useLocation } from 'react-router-dom';
-import Placeholder from './img/placeholder.png';
+import Avatar from '../Avatar';
 
 function Frineds() {
 
@@ -145,12 +145,12 @@ function Frineds() {
       <>
       <div className="friends__heading">
           <h1 className="friends__text">Друзья</h1>
-          <img src={userImage ? userImage : Placeholder} alt=" " className="friends__avatar" onClick={(e) => toProfile(userId)}/>
+          <Avatar src={userImage} type={userTypeMBTI} alt=" " className="friends__avatar" onClick={(e) => toProfile(userId)}/>
       </div>
       <ul className="friends__list">
         {userFriends.map(friend =>
         <li key={friend.id} className="friends__item friend" onClick={(e) => toProfile(friend.id)}>
-          <img className="friend__avatar" src={friend.picUrl ? friend.picUrl : Placeholder} alt=""></img>
+          <Avatar className="friend__avatar" src={friend.picUrl} type={mbtiTypes[friend.mbti - 1]} alt="" />
           <h2 className="friend__name">{friend.name + " " + friend.surname}</h2>
           <p className="friend__mbti">{mbtiTypes[friend.mbti - 1]}</p>
         </li>
@@ -166,7 +166,7 @@ function Frineds() {
         <ul className="friends__list">
           {allUsers.map(friend =>
           <li key={friend.id} className="friends__item friend" onClick={(e) => toProfile(friend.id)}>
-            <img className="friend__avatar" src={friend.picUrl ? friend.picUrl : Placeholder} alt=" "></img>
+            <Avatar className="friend__avatar" src={friend.picUrl} type={mbtiTypes[friend.mbti - 1]} alt=" " />
             <h2 className="friend__name">{friend.name + " " + friend.surname}</h2>
             <p className="friend__mbti">{mbtiTypes[friend.mbti - 1]}</p>
           </li>

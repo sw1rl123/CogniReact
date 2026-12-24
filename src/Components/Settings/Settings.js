@@ -1,3 +1,4 @@
+import Avatar from '../Avatar';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import './Settings.css';
 import { Context } from '../..';
@@ -10,6 +11,12 @@ const SURNAME_MAX_LENGTH = 45;
 const DESCRIPTION_MAX_LENGTH = 500;
 
 const countCharacters = (value) => Array.from(value).length;
+
+// Allow users to shorten existing values that predate the limits.
+function exceedsLimit(value, previous, limit) {
+  const length = countCharacters(value);
+  return length > limit && length > countCharacters(previous);
+}
 
 function splitProfileName(value) {
   const fullName = value.trim();
@@ -60,8 +67,18 @@ function Settings() {
   const displayName = nameDraft ?? [userName, userSurname].filter(Boolean).join(" ");
 
   const setNewName = (value) => {
-    setNameDraft(value);
     const [name, surname] = splitProfileName(value);
+    const [previousName, previousSurname] = splitProfileName(displayName);
+    if (exceedsLimit(name, previousName, NAME_MAX_LENGTH)) {
+      setNameError(`Имя должно быть не длиннее ${NAME_MAX_LENGTH} символов.`);
+      return;
+    }
+    if (exceedsLimit(surname, previousSurname, SURNAME_MAX_LENGTH)) {
+      setSurnameError(`Фамилия должна быть не длиннее ${SURNAME_MAX_LENGTH} символов.`);
+      return;
+    }
+    if (exceedsLimit(value, displayName, NAME_MAX_LENGTH + 1 + SURNAME_MAX_LENGTH)) return;
+    setNameDraft(value);
     if (countCharacters(name) <= NAME_MAX_LENGTH) {
       setNameError("");
     }
@@ -71,6 +88,10 @@ function Settings() {
   };
 
   const setNewDesc = (value) => {
+    if (exceedsLimit(value, userDescription ?? "", DESCRIPTION_MAX_LENGTH)) {
+      setDescriptionError(`Описание должно быть не длиннее ${DESCRIPTION_MAX_LENGTH} символов.`);
+      return;
+    }
     setUserDescription(value);
     if (countCharacters(value.trim()) <= DESCRIPTION_MAX_LENGTH) {
       setDescriptionError("");
@@ -433,11 +454,28 @@ function Settings() {
         <div className="settings__profile">
           <section className="settings__human human">
             <div className="human__left">
-              <span className="human__avatar-border"><img onClick={(e) => showModel(1)} src={userAvatarImage} alt=" " className="human__avatar"/><span className="human__avatar-edit">+</span></span>
+              <span className="human__avatar-border"><Avatar onClick={(e) => showModel(1)} src={userAvatarImage} type={userTypeMBTI} alt=" " className="human__avatar"/><span className="human__avatar-edit">+</span></span>
               <span className="human__mbti"></span>
             </div>
             <div className="human__right">
-              <h1 className='human__name'><input className="human__name-input" onChange={(e) => setNewName(e.target.value)} id="human-name-edit" value={displayName}></input><label onClick={setStatusName} htmlFor="human-name-edit" className='human__name-edit'>{editNameStatus}</label></h1>
+              <div className="human__name">
+                <div className="human__name-field">
+                  <span aria-hidden="true">{displayName}</span>
+                  <textarea
+                    className="human__name-input"
+                    id="human-name-edit"
+                    aria-label="Имя и фамилия"
+                    rows={1}
+                    readOnly={editNameStatus !== "Сохранить"}
+                    value={displayName}
+                    onChange={e => setNewName(e.target.value.replace(/[\r\n]+/g, ' '))}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter') e.preventDefault();
+                    }}
+                  />
+                </div>
+                <label onClick={setStatusName} htmlFor="human-name-edit" className="human__name-edit">{editNameStatus}</label>
+              </div>
               {nameError && <p className="settings__field-error">{nameError}</p>}
               {surnameError && <p className="settings__field-error">{surnameError}</p>}
               <p className='human__description'><span className='human__description-text'><textarea autoComplete="none" className="human__description-input" onChange={(e) => setNewDesc(e.target.value)} id="human-desc-edit" value={userDescription}></textarea></span><label onClick={setStatusDesc} htmlFor="human-desc-edit" className='human__description-edit'>{editDescStatus}</label></p>
