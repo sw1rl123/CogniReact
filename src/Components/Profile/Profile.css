@@ -163,9 +163,13 @@
     margin-bottom: 30px;
 }
 
+.profile__human .human__name,
+.profile__human .human__description {
+    overflow-wrap: anywhere;
+}
+
 .profile__human .human__description {
     margin-bottom: 0;
-    overflow-wrap: anywhere;
 }
 
 .profile__human .human__description:not(:empty) + .human__buttons {
